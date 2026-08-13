@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turismo - Vista Montaña</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#26352c",
+                        "on-tertiary-fixed-variant": "#434844",
+                        "deep-forest": "#26352C",
+                        "on-surface": "#1c1c16",
+                        "on-surface-variant": "#434844",
+                        "surface": "#fdf9f0",
+                        "surface-tint": "#526258",
+                        "on-secondary-fixed-variant": "#604111",
+                        "tertiary-fixed": "#dfe4de",
+                        "primary-fixed": "#d5e7da",
+                        "on-primary-container": "#8d9e92",
+                        "tertiary-fixed-dim": "#c3c8c3",
+                        "inverse-primary": "#b9cbbe",
+                        "surface-container-low": "#f7f3ea",
+                        "pure-white": "#FFFFFF",
+                        "surface-container": "#f1eee5",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#3b4a41",
+                        "tertiary": "#191e1b",
+                        "on-primary-fixed": "#101f16",
+                        "on-secondary-container": "#795725",
+                        "tertiary-container": "#2e3330",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fecf93",
+                        "inverse-on-surface": "#f4f0e7",
+                        "surface-variant": "#e6e2d9",
+                        "secondary": "#7a5826",
+                        "outline-variant": "#c3c8c2",
+                        "secondary-fixed-dim": "#ecbf83",
+                        "on-background": "#1c1c16",
+                        "surface-dim": "#dddad1",
+                        "warm-beige": "#F5F1E8",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#31302b",
+                        "surface-container-high": "#ece8df",
+                        "secondary-fixed": "#ffddb4",
+                        "on-error": "#ffffff",
+                        "primary": "#112018",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#fdf9f0",
+                        "on-tertiary-fixed": "#181d1a",
+                        "primary-fixed-dim": "#b9cbbe",
+                        "surface-container-highest": "#e6e2d9",
+                        "background": "#fdf9f0",
+                        "outline": "#737874",
+                        "on-tertiary-container": "#969b96",
+                        "greenish-black": "#151A17",
+                        "error": "#ba1a1a",
+                        "earth-gold": "#C49A62",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.surface'); color: theme('colors.on-surface'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; font-weight: 300; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        .ambient-shadow { box-shadow: 0 24px 48px -12px rgba(38, 53, 44, 0.08); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-surface/80 dark:bg-deep-forest/80 backdrop-blur-md bg-transparent shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-semibold text-deep-forest dark:text-primary-fixed" href="/">Vista Montaña</a>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/accommodations">Accommodations</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/gallery">Gallery</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary-fixed border-b border-earth-gold pb-1 hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/tourism">Tourism</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/contact">Contact</a>
+</div>
+<button class="hidden md:block bg-deep-forest text-pure-white font-label-lg text-label-lg px-6 py-3 rounded-lg hover:bg-primary transition-colors">Book Your Stay</button>
+<button class="md:hidden text-deep-forest"><span class="material-symbols-outlined text-3xl">menu</span></button>
+</div>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 md:pt-32 md:pb-48 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-20" data-alt="A breathtaking panoramic view of lush green mountains in Catamarca at sunrise, soft warm morning light piercing through the mist, showcasing the rugged natural beauty of Balcozna. Premium rustic aesthetic, high-resolution photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5j_znCSsFvI3BWdMYVeqBEGY61mAwPsoBijc5sPbwDpXBBB3D9MhW9zw5B5N5JxIAq0jNLWa6BRzVEYVKXdHDne2NdEinXojXZBDo0hUpzrwpm3Wu3tlVmQxP6H0vS6LxyFxt96y-7VBKJDmQWPkyR7xFMf9WdcguEcKfypDhH0x0cNw2n64C1upxK-I_hxRMrd_P3JyMoQr-OCIMTWQMkyYMqBse8g611N6PxmjPKUSKvViEHkiK"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/90 to-surface"></div>
+</div>
+<div class="max-w-container-max mx-auto relative z-10 text-center">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-deep-forest mb-6">Descubrí los Tesoros de Balcozna</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">Explorá la majestuosidad natural de nuestras sierras. Cascadas ocultas, miradores panorámicos y senderos que te conectan con la esencia de la montaña.</p>
+<div class="inline-block bg-warm-beige rounded-full px-6 py-2 border border-earth-gold/30">
+<span class="font-label-md text-label-md text-deep-forest uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-earth-gold text-sm">explore</span>
+                        Aventuras Naturales
+                    </span>
+</div>
+</div>
+</section>
+<!-- Destination Cards Bento Grid -->
+<section class="py-16 md:py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex items-end justify-between mb-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4">Atractivos Turísticos</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Los secretos mejor guardados de nuestro valle.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- El Saltón - Featured Large Card -->
+<div class="md:col-span-12 bg-pure-white rounded-xl ambient-shadow overflow-hidden group">
+<div class="flex flex-col md:flex-row h-full">
+<div class="md:w-3/5 relative h-64 md:h-auto overflow-hidden">
+<img alt="El Saltón cascada" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLtJ3B7re_kWrfj-FVIHXzViVf7eAbbz54gu6Xy9_WymvwJWOllRw-SKAbSnsezAWtCRVkWKoigCiBkpPSzSVp1nkDi9EI1v3nSOlhzgYU7yyozrDXE6qg_HUQGUbqY5UqGhgEPKu-05SPB6NcCZuCdOUT0w9czfALF9B1RHrr0iRASazmiJYHQtffepbgEFNTUb1bWDV0oEtkY0YKy7wMKwP_DhTb2CAOlO7LX6sTmwhEjxiAl1JBzsBh8"/>
+<div class="absolute top-6 left-6 bg-surface/90 backdrop-blur px-4 py-1.5 rounded-full border border-earth-gold/20">
+<span class="font-label-md text-label-md text-deep-forest uppercase">Destacado</span>
+</div>
+</div>
+<div class="md:w-2/5 p-8 md:p-12 flex flex-col justify-center">
+<div class="flex items-center gap-2 text-earth-gold mb-4">
+<span class="material-symbols-outlined icon-fill">save_as</span>
+<span class="font-label-md text-label-md uppercase">Cascada</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest mb-4">El Saltón</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 line-clamp-3">Impresionante cascada con múltiples saltos de agua sobre formaciones rocosas. El río Balcozna crea un espectáculo natural único. Ideal para fotografía y disfrutar del sonido del agua.</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant/70 uppercase mb-1">Distancia</span>
+<span class="font-body-md text-body-md text-deep-forest font-medium flex items-center gap-2"><span class="material-symbols-outlined text-sm text-earth-gold">location_on</span> 0.1 km</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant/70 uppercase mb-1">Duración</span>
+<span class="font-body-md text-body-md text-deep-forest font-medium flex items-center gap-2"><span class="material-symbols-outlined text-sm text-earth-gold">timer</span> 2-3 hrs</span>
+</div>
+</div>
+<a class="inline-flex items-center justify-center gap-2 bg-deep-forest text-pure-white font-label-lg text-label-lg px-6 py-3 rounded-lg hover:bg-primary transition-colors w-fit" href="https://www.google.com/maps/dir/?api=1&amp;destination=-27.86590424258986,-65.72519660999023" target="_blank">
+                                    Cómo llegar
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Mirador de las Lajas -->
+<div class="md:col-span-6 bg-pure-white rounded-xl ambient-shadow p-8 flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-warm-beige rounded-bl-full -z-0 opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex items-center gap-2 text-earth-gold mb-6">
+<span class="material-symbols-outlined icon-fill">visibility</span>
+<span class="font-label-md text-label-md uppercase">Mirador</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest mb-4">Mirador de las Lajas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Punto elevado de fácil acceso con vista privilegiada del valle de Balcozna y sus paisajes verdes.</p>
+<div class="flex items-center justify-between border-t border-surface-variant pt-6 mt-auto">
+<div class="flex gap-4">
+<span class="font-label-md text-label-md text-deep-forest flex items-center gap-1"><span class="material-symbols-outlined text-xs">hiking</span> Fácil</span>
+<span class="font-label-md text-label-md text-deep-forest flex items-center gap-1"><span class="material-symbols-outlined text-xs">route</span> 0.5 km</span>
+</div>
+<a class="text-earth-gold hover:text-secondary transition-colors" href="https://www.google.com/maps/dir/?api=1&amp;destination=-27.866143492466936,-65.72868211914144" target="_blank">
+<span class="material-symbols-outlined">map</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Cascada Collante -->
+<div class="md:col-span-6 bg-pure-white rounded-xl ambient-shadow p-8 flex flex-col h-full relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-warm-beige rounded-bl-full -z-0 opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex items-center gap-2 text-earth-gold mb-6">
+<span class="material-symbols-outlined icon-fill">water_drop</span>
+<span class="font-label-md text-label-md uppercase">Cascada</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest mb-4">Cascada Collante</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Hermoso lugar para caminar y despejarse inmerso en la tranquilidad del bosque andino.</p>
+<div class="flex items-center justify-between border-t border-surface-variant pt-6 mt-auto">
+<div class="flex gap-4">
+<span class="font-label-md text-label-md text-deep-forest flex items-center gap-1"><span class="material-symbols-outlined text-xs">hiking</span> Fácil</span>
+<span class="font-label-md text-label-md text-deep-forest flex items-center gap-1"><span class="material-symbols-outlined text-xs">route</span> 1.8 km</span>
+</div>
+<a class="text-earth-gold hover:text-secondary transition-colors" href="https://www.google.com/maps/dir/?api=1&amp;destination=-27.972195508900878,-65.73316493133468" target="_blank">
+<span class="material-symbols-outlined">map</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Cumbre de Balcosna -->
+<div class="md:col-span-12 bg-warm-beige rounded-xl ambient-shadow p-8 md:p-12 border border-earth-gold/10">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="md:w-2/3">
+<div class="flex items-center gap-2 text-earth-gold mb-4">
+<span class="material-symbols-outlined icon-fill">landscape</span>
+<span class="font-label-md text-label-md uppercase">Cumbre</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-forest mb-4">Cumbre de Balcosna</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Cresta montañosa que ofrece vistas panorámicas de 360° del valle y las sierras circundantes. Atardeceres inolvidables para los aventureros más exigentes.</p>
+<div class="flex flex-wrap gap-4">
+<span class="bg-surface/80 px-4 py-2 rounded-full font-label-md text-label-md text-deep-forest border border-deep-forest/10 flex items-center gap-2"><span class="material-symbols-outlined text-sm">terrain</span> Difícil</span>
+<span class="bg-surface/80 px-4 py-2 rounded-full font-label-md text-label-md text-deep-forest border border-deep-forest/10 flex items-center gap-2"><span class="material-symbols-outlined text-sm">route</span> 5.2 km</span>
+<span class="bg-surface/80 px-4 py-2 rounded-full font-label-md text-label-md text-deep-forest border border-deep-forest/10 flex items-center gap-2"><span class="material-symbols-outlined text-sm">schedule</span> 4-5 hrs</span>
+</div>
+</div>
+<div class="md:w-1/3 flex justify-center md:justify-end w-full">
+<a class="w-full md:w-auto text-center bg-transparent text-earth-gold border border-earth-gold font-label-lg text-label-lg px-8 py-4 rounded-lg hover:bg-earth-gold hover:text-pure-white transition-colors" href="https://www.google.com/maps/dir/?api=1&amp;destination=-27.918774612836724,-65.78631096062938" target="_blank">
+                                    Ver en Mapa
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Travel Tips & Info -->
+<section class="py-16 md:py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4">Prepará tu Aventura</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Consejos esenciales para disfrutar de la montaña de manera segura y confortable.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Qué llevar -->
+<div class="bg-pure-white rounded-xl ambient-shadow p-8 md:p-12">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-warm-beige flex items-center justify-center text-earth-gold">
+<span class="material-symbols-outlined">backpack</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest">Qué llevar</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold mt-1">check_circle</span>
+                                Calzado cómodo y resistente para caminar en terreno irregular.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold mt-1">check_circle</span>
+                                Protector solar, anteojos de sol y gorra o sombrero.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold mt-1">check_circle</span>
+                                Agua suficiente (mínimo 2 litros por persona).
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold mt-1">check_circle</span>
+                                Cámara fotográfica o celular con batería completa.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold mt-1">check_circle</span>
+                                Ropa abrigada (el clima en la montaña cambia rápidamente).
+                            </li>
+</ul>
+</div>
+<!-- Recomendaciones -->
+<div class="bg-pure-white rounded-xl ambient-shadow p-8 md:p-12">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-warm-beige flex items-center justify-center text-earth-gold">
+<span class="material-symbols-outlined">info</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest">Recomendaciones</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-deep-forest/50 mt-1">arrow_right</span>
+                                Empezá tus recorridos temprano para aprovechar al máximo la luz del día.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-deep-forest/50 mt-1">arrow_right</span>
+                                Respetá la naturaleza: llevate toda tu basura de regreso.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-deep-forest/50 mt-1">arrow_right</span>
+                                Consultá el pronóstico del clima antes de iniciar cualquier sendero.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-deep-forest/50 mt-1">arrow_right</span>
+                                Algunos senderos de alta dificultad requieren guía especializado.
+                            </li>
+<li class="flex items-start gap-4 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-deep-forest/50 mt-1">arrow_right</span>
+                                Avisá siempre a la recepción sobre tu itinerario antes de salir.
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="full-width mt-section-gap no borders, tonal layering flat bg-deep-forest dark:bg-greenish-black">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 w-full max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<p class="font-headline-sm text-headline-sm text-pure-white mb-4">Vista Montaña</p>
+<p class="font-body-md text-body-md text-pure-white/70 mb-6">Tu refugio de lujo rústico en el corazón de Balcozna.</p>
+</div>
+<div class="md:col-span-2 grid grid-cols-2 gap-8">
+<div>
+<p class="font-label-lg text-label-lg text-earth-gold mb-4">Enlaces</p>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-pure-white/80 hover:text-earth-gold transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-pure-white/80 hover:text-earth-gold transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-pure-white/80 hover:text-earth-gold transition-colors" href="#">Location Guide</a></li>
+<li><a class="font-body-md text-body-md text-pure-white/80 hover:text-earth-gold transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-earth-gold mb-4">Contacto</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 font-body-md text-body-md text-pure-white/80"><span class="material-symbols-outlined text-sm">location_on</span> Balcozna, Catamarca</li>
+<li class="flex items-center gap-2 font-body-md text-body-md text-pure-white/80"><span class="material-symbols-outlined text-sm">phone</span> +54 9 383 494-6767</li>
+<li class="flex items-center gap-2 font-body-md text-body-md text-pure-white/80"><span class="material-symbols-outlined text-sm">mail</span> hospedaje@vistamontana.com</li>
+</ul>
+</div>
+</div>
+<div class="md:col-span-1 flex flex-col justify-between">
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-pure-white/20 flex items-center justify-center text-pure-white hover:bg-pure-white/10 transition-colors" href="#"><span class="material-symbols-outlined">qr_code_2</span></a>
+<a class="w-10 h-10 rounded-full border border-pure-white/20 flex items-center justify-center text-pure-white hover:bg-pure-white/10 transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+</div>
+<p class="font-label-md text-label-md text-pure-white/50 mt-8 md:mt-0">© 2024 Vista Montaña. Mountain Luxury in Balcozna, Catamarca.</p>
+</div>
+</div>
+</footer>
+</body></html>

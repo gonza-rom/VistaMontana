@@ -32,29 +32,29 @@ export default function MapaTuristico({ lugares }) {
         <Marker position={centro}>
           <Popup>
             <div className="text-center">
-              <strong className="text-lg">🏠 Hospedaje Vista Montaña</strong>
-              <p className="text-sm">Tu punto de partida</p>
+              <strong className="text-[15px] text-deep-forest">Hospedaje Vista Montaña</strong>
+              <p className="text-[13px] text-on-surface-variant">Tu punto de partida</p>
             </div>
           </Popup>
         </Marker>
 
         {/* Markers de lugares turísticos */}
         {lugares.map(lugar => (
-          <Marker 
+          <Marker
             key={lugar.id}
             position={[parseFloat(lugar.latitud), parseFloat(lugar.longitud)]}
           >
             <Popup>
               <div className="max-w-xs">
-                <h3 className="font-bold text-lg mb-2">{lugar.nombre}</h3>
-                <p className="text-sm text-gray-600 mb-2">
+                <h3 className="font-semibold text-[15px] text-deep-forest mb-2">{lugar.nombre}</h3>
+                <p className="text-[13px] text-on-surface-variant mb-2">
                   {lugar.descripcion.substring(0, 100)}...
                 </p>
-                <div className="flex justify-between items-center text-xs">
-                  <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">
-                    📍 {lugar.distancia_km} km
+                <div className="flex justify-between items-center text-[11px] font-semibold tracking-wide uppercase">
+                  <span className="bg-warm-beige text-deep-forest px-2 py-1 rounded">
+                    {lugar.distancia_km} km
                   </span>
-                  <span className="px-2 py-1 rounded bg-green-100 text-green-800">
+                  <span className="px-2 py-1 rounded bg-warm-beige text-deep-forest">
                     {lugar.dificultad}
                   </span>
                 </div>

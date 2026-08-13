@@ -2,6 +2,8 @@ import { supabase } from "@/lib/supabase";
 import Image from "next/image";
 import Link from "next/link";
 
+const HABITACION_FALLBACKS = ["/habitacion-1.avif", "/habitacion-2.avif", "/habitacion-3.avif"];
+
 export default async function Alquileres() {
   const db = supabase();
 
@@ -13,208 +15,205 @@ export default async function Alquileres() {
 
   if (error) {
     return (
-      <div className="container mx-auto p-8">
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded relative" role="alert">
-          <strong className="font-bold">Error cargando datos: </strong>
-          <span className="block sm:inline">{error.message}</span>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-16">
+        <div className="bg-error-container border border-error/30 text-error px-6 py-4 rounded-lg" role="alert">
+          <strong className="font-semibold">Error cargando datos: </strong>
+          <span>{error.message}</span>
         </div>
       </div>
     );
   }
 
-  // Organizar alojamientos: casa completa y habitaciones
-  const casaCompleta = alquileres?.find(a => a.tipo === 'casa');
-  const habitaciones = alquileres?.filter(a => a.tipo === 'habitacion') || [];
+  const casaCompleta = alquileres?.find((a) => a.tipo === "casa");
+  const habitaciones = alquileres?.filter((a) => a.tipo === "habitacion") || [];
+
+  const getImagen = (alojamiento, fallback) => {
+    if (alojamiento?.fotos) {
+      try {
+        const fotosArray = typeof alojamiento.fotos === "string" ? JSON.parse(alojamiento.fotos) : alojamiento.fotos;
+        if (Array.isArray(fotosArray) && fotosArray.length > 0) {
+          return `/${fotosArray[0].split("/").pop()}`;
+        }
+      } catch {
+        // ignora fotos mal formateadas y usa el fallback
+      }
+    }
+    return fallback;
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-16">
-      <div className="container mx-auto px-4 py-12">
-        {/* Header */}
-        <div className="text-center mb-12 animate-slide-down">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gradient-sierra">
-            Opciones de Alojamiento
+    <div>
+      {/* Hero */}
+      <section className="relative h-[60vh] min-h-[500px] w-full -mt-20 pt-20 flex items-center justify-center overflow-hidden">
+        <Image
+          src="/montanas-2.avif"
+          alt="Sierras de Catamarca desde Vista Montaña"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-deep-forest/40 to-deep-forest/80" />
+        <div className="relative z-10 text-center px-6 md:px-10 max-w-[1200px] mx-auto">
+          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6">
+            Nuestros Alojamientos
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Elegí entre nuestras habitaciones individuales o alquilá la casa completa
-            para tu grupo. Todas las opciones incluyen acceso a las áreas comunes
-            y vistas espectaculares.
+          <p className="text-[18px] leading-[32px] text-pure-white/90 max-w-2xl mx-auto">
+            Elegí entre nuestras habitaciones individuales o alquilá la casa completa para tu grupo. Todas las
+            opciones incluyen acceso a las áreas comunes y vistas espectaculares.
           </p>
         </div>
+      </section>
 
+      <section className="py-24 px-6 md:px-10 max-w-[1200px] mx-auto">
         {/* Casa Completa */}
         {casaCompleta && (
-          <section className="mb-20">
-            <h2 className="text-4xl font-bold mb-8 text-center">Casa Completa</h2>
-            <div className="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Imágenes */}
-                <div className="relative h-96 lg:h-auto">
-                  <Image
-                    src="/patio-6.avif"
-                    alt="Casa Completa Vista Montaña"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority
-                  />
+          <div className="mb-8 bg-surface-container rounded-2xl overflow-hidden flex flex-col md:flex-row ambient-shadow">
+            <div className="md:w-1/2 h-[400px] md:h-auto relative">
+              <Image
+                src={getImagen(casaCompleta, "/casa-completa.avif")}
+                alt={casaCompleta.nombre}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+              <div className="flex items-center gap-2 mb-4 text-earth-gold">
+                <span className="material-symbols-outlined">home</span>
+                <span className="text-[12px] font-semibold tracking-[0.1em] uppercase">Casa Completa</span>
+              </div>
+              <h2 className="font-display text-[32px] leading-[40px] font-semibold text-deep-forest mb-4">
+                {casaCompleta.nombre}
+              </h2>
+              <p className="text-[16px] leading-[28px] text-on-surface-variant mb-6">{casaCompleta.descripcion}</p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center text-on-surface-variant">
+                  <span className="material-symbols-outlined mr-3 text-deep-forest">group</span>
+                  <span>Capacidad: hasta {casaCompleta.capacidad} personas</span>
+                </li>
+                <li className="flex items-center text-on-surface-variant">
+                  <span className="material-symbols-outlined mr-3 text-deep-forest">kitchen</span>
+                  <span>Cocina equipada completa</span>
+                </li>
+                <li className="flex items-center text-on-surface-variant">
+                  <span className="material-symbols-outlined mr-3 text-deep-forest">outdoor_grill</span>
+                  <span>Quincho con parrilla</span>
+                </li>
+                <li className="flex items-center text-on-surface-variant">
+                  <span className="material-symbols-outlined mr-3 text-deep-forest">wifi</span>
+                  <span>WiFi Starlink de alta velocidad</span>
+                </li>
+              </ul>
+              <div className="flex flex-col sm:flex-row items-center justify-between mt-auto gap-4">
+                <div>
+                  <span className="block text-[12px] font-semibold tracking-[0.05em] uppercase text-on-surface-variant">
+                    Precio por noche
+                  </span>
+                  <span className="font-display text-[32px] leading-[40px] text-deep-forest">
+                    ${parseFloat(casaCompleta.precio_por_noche).toLocaleString("es-AR")}
+                  </span>
                 </div>
-
-                {/* Información */}
-                <div className="p-8 lg:p-12">
-                  <div className="mb-6">
-                    <span className="px-5 py-2 rounded-full font-semibold shadow-md bg-gradient-to-r from-purple-500 to-purple-600 text-white inline-block mb-4">
-                      🏠 Casa Completa
-                    </span>
-                    <h3 className="text-3xl font-bold mb-4">{casaCompleta.nombre}</h3>
-                    <p className="text-gray-700 mb-4 leading-relaxed">
-                      {casaCompleta.descripcion}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4 mb-8">
-                    <div className="flex items-center text-gray-700">
-                      <span className="text-2xl mr-3">👥</span>
-                      <span className="font-medium">Capacidad: Hasta {casaCompleta.capacidad} personas</span>
-                    </div>
-                    <div className="flex items-center text-gray-700">
-                      <span className="text-2xl mr-3">🛏️</span>
-                      <span className="font-medium">3 Habitaciones completas</span>
-                    </div>
-                    <div className="flex items-center text-gray-700">
-                      <span className="text-2xl mr-3">🍳</span>
-                      <span className="font-medium">Cocina equipada completa</span>
-                    </div>
-                    <div className="flex items-center text-gray-700">
-                      <span className="text-2xl mr-3">🔥</span>
-                      <span className="font-medium">Quincho con parrilla</span>
-                    </div>
-                    <div className="flex items-center text-gray-700">
-                      <span className="text-2xl mr-3">📡</span>
-                      <span className="font-medium">WiFi Starlink de alta velocidad</span>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-6 mb-8 border-2 border-green-200">
-                    <p className="text-sm text-gray-600 mb-2">Precio por noche</p>
-                    <div className="text-4xl font-bold text-gradient-sierra">
-                      ${parseFloat(casaCompleta.precio_por_noche).toLocaleString()}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/alquileres/${casaCompleta.id}`}
-                    className="block w-full text-center px-8 py-4 gradient-sierra text-white rounded-xl font-semibold text-lg transition-all duration-300 hover:scale-105 hover-glow"
-                  >
-                    Ver Detalles Completos
-                  </Link>
-                </div>
+                <Link
+                  href={`/alquileres/${casaCompleta.id}`}
+                  className="w-full sm:w-auto text-center px-8 py-4 bg-deep-forest text-pure-white rounded-lg text-[14px] font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity"
+                >
+                  Reservar Casa
+                </Link>
               </div>
             </div>
-          </section>
+          </div>
         )}
 
         {/* Habitaciones */}
         {habitaciones.length > 0 && (
-          <section>
-            <h2 className="text-4xl font-bold mb-8 text-center">Habitaciones Individuales</h2>
-            <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-              Todas las habitaciones incluyen acceso a cocina, living, quincho, baños y WiFi Starlink
-            </p>
-
+          <div className="mt-24">
+            <div className="text-center mb-16">
+              <h2 className="font-display text-[32px] leading-[40px] font-semibold text-deep-forest mb-4">
+                Habitaciones Individuales
+              </h2>
+              <p className="text-[16px] leading-[28px] text-on-surface-variant max-w-2xl mx-auto">
+                Todas las habitaciones incluyen acceso a cocina, living, quincho, baños y WiFi Starlink de alta
+                velocidad.
+              </p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {habitaciones.map((habitacion) => {
-                // Parsear fotos
-                let imagenPrincipal = '/logo-montana.png';
-                if (habitacion.fotos) {
-                  try {
-                    const fotosArray = typeof habitacion.fotos === 'string'
-                      ? JSON.parse(habitacion.fotos)
-                      : habitacion.fotos;
-                    
-                    if (Array.isArray(fotosArray) && fotosArray.length > 0) {
-                      // Extraer solo el nombre del archivo
-                      const fileName = fotosArray[0].split('/').pop();
-                      imagenPrincipal = `/${fileName}`;
-                    }
-                  } catch (e) {
-                    console.error('Error parseando fotos:', e);
-                  }
-                }
-
-                return (
-                  <div
-                    key={habitacion.id}
-                    className="group bg-white rounded-2xl shadow-lg overflow-hidden hover-lift"
-                  >
-                    {/* Image Container */}
-                    <div className="relative h-64 overflow-hidden">
-                      <Image
-                        src={imagenPrincipal}
-                        alt={habitacion.nombre}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      
-                      {/* Type Badge */}
-                      <div className="absolute top-4 right-4">
-                        <span className="px-4 py-2 rounded-full text-sm font-bold shadow-lg backdrop-blur-sm bg-blue-500 bg-opacity-90 text-white">
-                          🛏️ Habitación
-                        </span>
-                      </div>
+              {habitaciones.map((habitacion, i) => (
+                <div key={habitacion.id} className="bg-pure-white rounded-2xl overflow-hidden ambient-shadow flex flex-col group">
+                  <div className="h-64 relative overflow-hidden">
+                    <Image
+                      src={getImagen(habitacion, HABITACION_FALLBACKS[i % HABITACION_FALLBACKS.length])}
+                      alt={habitacion.nombre}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  </div>
+                  <div className="p-8 flex flex-col flex-grow">
+                    <h3 className="font-display text-[24px] leading-[32px] text-deep-forest mb-1">{habitacion.nombre}</h3>
+                    <p className="text-[14px] leading-[24px] text-on-surface-variant mb-4 line-clamp-2">
+                      {habitacion.descripcion || "Habitación cómoda con acceso a todas las áreas comunes"}
+                    </p>
+                    <div className="flex items-center gap-2 mb-6 text-on-surface-variant">
+                      <span className="material-symbols-outlined text-earth-gold">group</span>
+                      <span className="text-[12px] font-semibold tracking-[0.05em]">Hasta {habitacion.capacidad} personas</span>
                     </div>
-
-                    {/* Content */}
-                    <div className="p-6">
-                      <h3 className="text-2xl font-bold mb-3 text-gray-900">
-                        {habitacion.nombre}
-                      </h3>
-                      <p className="text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-                        {habitacion.descripcion || 'Habitación cómoda con acceso a todas las áreas comunes'}
-                      </p>
-
-                      {/* Info Row */}
-                      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
-                        <div className="flex items-center text-gray-600">
-                          <span className="text-2xl mr-2">👥</span>
-                          <span className="font-medium">Hasta {habitacion.capacidad} personas</span>
-                        </div>
+                    <div className="mt-auto pt-6 border-t border-surface-variant flex items-center justify-between">
+                      <div>
+                        <span className="block font-display text-[24px] leading-[32px] text-deep-forest">
+                          ${parseFloat(habitacion.precio_por_noche).toLocaleString("es-AR")}
+                        </span>
+                        <span className="text-[12px] text-on-surface-variant">por persona / noche</span>
                       </div>
-
-                      {/* Price and CTA */}
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-3xl font-bold text-gradient-sierra">
-                            ${parseFloat(habitacion.precio_por_noche).toLocaleString()}
-                          </div>
-                          <div className="text-sm text-gray-500">por persona la noche</div>
-                        </div>
-                        <Link
-                          href={`/alquileres/${habitacion.id}`}
-                          className="px-6 py-3 gradient-sierra text-white rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover-glow"
-                        >
-                          Ver Detalles
-                        </Link>
-                      </div>
+                      <Link
+                        href={`/alquileres/${habitacion.id}`}
+                        className="px-6 py-2 border border-earth-gold/30 text-earth-gold rounded-lg text-[14px] font-semibold tracking-[0.05em] uppercase hover:bg-earth-gold hover:text-pure-white transition-all duration-300"
+                      >
+                        Ver Detalles
+                      </Link>
                     </div>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
-          </section>
+          </div>
         )}
 
-        {/* Empty State */}
-        {!alquileres || alquileres.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-8xl mb-6">🏔️</div>
-            <p className="text-2xl text-gray-500 font-medium">
+        {(!alquileres || alquileres.length === 0) && (
+          <div className="text-center py-24">
+            <span className="material-symbols-outlined text-[64px] text-outline-variant mb-4 block">landscape</span>
+            <p className="text-[20px] text-on-surface-variant font-medium">
               No hay alojamientos disponibles por el momento
             </p>
           </div>
-        ) : null}
-      </div>
+        )}
+      </section>
+
+      {/* Servicios incluidos */}
+      <section className="bg-surface-container py-24 px-6 md:px-10">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-[32px] leading-[40px] font-semibold text-deep-forest mb-4">Servicios Incluidos</h2>
+            <p className="text-[16px] leading-[28px] text-on-surface-variant">Comodidades pensadas para una estadía perfecta en la montaña.</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: "wifi", title: "WiFi Starlink", desc: "Conexión satelital de alta velocidad en todo el predio." },
+              { icon: "kitchen", title: "Cocina Equipada", desc: "Totalmente a disposición con vajilla y electrodomésticos." },
+              { icon: "outdoor_grill", title: "Quincho y Parrilla", desc: "Espacio ideal para asados y reuniones al aire libre." },
+              { icon: "local_parking", title: "Estacionamiento", desc: "Espacio seguro y gratuito dentro de la propiedad." },
+            ].map((item) => (
+              <div key={item.title} className="flex flex-col items-center text-center">
+                <div className="w-16 h-16 rounded-full bg-warm-beige flex items-center justify-center mb-4 text-deep-forest border border-earth-gold/20">
+                  <span className="material-symbols-outlined text-[32px]">{item.icon}</span>
+                </div>
+                <h4 className="text-[14px] font-semibold tracking-[0.1em] uppercase text-deep-forest mb-2">{item.title}</h4>
+                <p className="text-[14px] leading-[24px] text-on-surface-variant">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

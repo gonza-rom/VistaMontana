@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galería - Vista Montaña</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#26352c",
+                      "on-tertiary-fixed-variant": "#434844",
+                      "deep-forest": "#26352C",
+                      "on-surface": "#1c1c16",
+                      "on-surface-variant": "#434844",
+                      "surface": "#fdf9f0",
+                      "surface-tint": "#526258",
+                      "on-secondary-fixed-variant": "#604111",
+                      "tertiary-fixed": "#dfe4de",
+                      "primary-fixed": "#d5e7da",
+                      "on-primary-container": "#8d9e92",
+                      "tertiary-fixed-dim": "#c3c8c3",
+                      "inverse-primary": "#b9cbbe",
+                      "surface-container-low": "#f7f3ea",
+                      "pure-white": "#FFFFFF",
+                      "surface-container": "#f1eee5",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#291800",
+                      "on-primary-fixed-variant": "#3b4a41",
+                      "tertiary": "#191e1b",
+                      "on-primary-fixed": "#101f16",
+                      "on-secondary-container": "#795725",
+                      "tertiary-container": "#2e3330",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#fecf93",
+                      "inverse-on-surface": "#f4f0e7",
+                      "surface-variant": "#e6e2d9",
+                      "secondary": "#7a5826",
+                      "outline-variant": "#c3c8c2",
+                      "secondary-fixed-dim": "#ecbf83",
+                      "on-background": "#1c1c16",
+                      "surface-dim": "#dddad1",
+                      "warm-beige": "#F5F1E8",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#31302b",
+                      "surface-container-high": "#ece8df",
+                      "secondary-fixed": "#ffddb4",
+                      "on-error": "#ffffff",
+                      "primary": "#112018",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#fdf9f0",
+                      "on-tertiary-fixed": "#181d1a",
+                      "primary-fixed-dim": "#b9cbbe",
+                      "surface-container-highest": "#e6e2d9",
+                      "background": "#fdf9f0",
+                      "outline": "#737874",
+                      "on-tertiary-container": "#969b96",
+                      "greenish-black": "#151A17",
+                      "error": "#ba1a1a",
+                      "earth-gold": "#C49A62",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "128px",
+                      "margin-desktop": "64px",
+                      "gutter": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "label-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Playfair Display"],
+                      "headline-lg": ["Playfair Display"],
+                      "headline-md": ["Playfair Display"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "0em", "fontWeight": "700"}],
+                      "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-warm-beige text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-deep-forest/80 backdrop-blur-md full-width top-0 sticky z-50 bg-transparent shadow-sm hidden md:flex">
+<div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-semibold text-deep-forest dark:text-primary-fixed" href="/">Vista Montaña</a>
+<div class="flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-primary-container font-label-lg text-label-lg hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/">Home</a>
+<a class="text-on-surface-variant dark:text-on-primary-container font-label-lg text-label-lg hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/alquileres">Accommodations</a>
+<a class="text-primary dark:text-primary-fixed border-b border-earth-gold pb-1 font-label-lg text-label-lg hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/galeria">Gallery</a>
+<a class="text-on-surface-variant dark:text-on-primary-container font-label-lg text-label-lg hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/turismo">Tourism</a>
+<a class="text-on-surface-variant dark:text-on-primary-container font-label-lg text-label-lg hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 scale-100 hover:scale-[1.02] transition-transform duration-200" href="/contacto">Contact</a>
+</div>
+<a class="bg-deep-forest text-pure-white rounded-xl px-6 py-3 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="#">Book Your Stay</a>
+</div>
+</nav>
+<!-- Mobile Nav (Simplified for example) -->
+<nav class="bg-surface/80 backdrop-blur-md w-full sticky top-0 z-50 shadow-sm flex md:hidden px-margin-mobile py-4 justify-between items-center">
+<a class="font-headline-md text-headline-md font-semibold text-deep-forest" href="/">Vista Montaña</a>
+<button aria-label="Menu">
+<span class="material-symbols-outlined text-deep-forest text-3xl" data-icon="menu">menu</span>
+</button>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-deep-forest/40 z-10"></div>
+<img alt="Sierras de Catamarca" class="absolute inset-0 w-full h-full object-cover z-0" data-alt="A breathtaking view of the Catamarca mountains, showcasing raw natural textures and deep greens, creating a serene and luxurious mountain sanctuary atmosphere." src="https://lh3.googleusercontent.com/aida/AP1WRLt3ZTzyE8TOPt-wiiw5C5V-fneCpUEInkOqSMTJ_4QsmcnMeZNHXP1pfDo19zJ_ehgFCW9OYJJEtRiUAPES4c7DQ3bY70dt95IKQ4FLM4Yr7AgS06MkwZphMDtHMuFZCDKI-wMBV_5Kt7fg14XpudIaCj_Q6jVMU7hvsyRBMN0CsQh9WwLhZH_HQC9Q41CB38R5qXOQow3S51aU0panWeJUeTGaf5fzhNZmevRmckkqe9XGwjF6dh4l6CQ"/>
+<div class="relative z-20 text-center px-margin-mobile md:px-margin-desktop">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-pure-white mb-6">Galería de Experiencias</h1>
+<p class="font-body-lg text-body-lg text-surface-variant max-w-2xl mx-auto">Descubrí la belleza de nuestro hospedaje y los lugares increíbles que podés visitar.</p>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Filters -->
+<div class="flex flex-wrap justify-center gap-4 mb-16">
+<button class="bg-surface-container-high border border-earth-gold px-6 py-2 rounded-full font-label-md text-label-md text-deep-forest tracking-wider uppercase transition-colors">Todas</button>
+<button class="bg-warm-beige border border-outline-variant px-6 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:border-earth-gold transition-colors tracking-wider uppercase">Habitaciones</button>
+<button class="bg-warm-beige border border-outline-variant px-6 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:border-earth-gold transition-colors tracking-wider uppercase">Patios</button>
+<button class="bg-warm-beige border border-outline-variant px-6 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:border-earth-gold transition-colors tracking-wider uppercase">Quincho</button>
+<button class="bg-warm-beige border border-outline-variant px-6 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:border-earth-gold transition-colors tracking-wider uppercase">El Saltón</button>
+</div>
+<!-- Masonry Grid -->
+<div class="columns-1 md:columns-2 lg:columns-3 gap-gutter space-y-gutter">
+<!-- Item 1 -->
+<div class="relative group overflow-hidden rounded-[16px] break-inside-avoid cursor-pointer shadow-[0_24px_48px_rgba(38,53,44,0.08)] bg-pure-white">
+<img alt="Patio Principal" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A tranquil outdoor patio area at a mountain lodge, featuring rustic stone elements, warm ambient lighting, and natural greenery, evoking a premium and relaxing atmosphere." src="https://lh3.googleusercontent.com/aida/AP1WRLtXseZ5Mrs0SiFzQ-07LgcaX7OOovi0P2SxeUEeP_B95DKS1yP7UrCCnXZG8JeI6ECEtATT1gfRoJBD7ogGcUpfMbCbrKxzDtNS9VuZ978KMHhAJCKfA_FHwYh_ISgm-9fymlMGO9tcFiahoQ0K-Dd5parPzbgl0D6fFwtO7DhGYaq-o8dW790sCwjmok5p8JoOZ2h7XJzQUtu4AzQVcpXtDL1aZW3T5rW78YQUUExLGVkDxKKubNLh0GQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-forest/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+<h3 class="font-headline-sm text-headline-sm text-pure-white">Patio Principal</h3>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative group overflow-hidden rounded-[16px] break-inside-avoid cursor-pointer shadow-[0_24px_48px_rgba(38,53,44,0.08)] bg-pure-white">
+<img alt="Patio Exterior" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A detailed view of a beautifully landscaped patio, highlighting natural stone pathways, lush plants, and a minimalist aesthetic typical of high-end mountain retreats." src="https://lh3.googleusercontent.com/aida/AP1WRLvLmJKDPzqYgzOJsUmMJ1vylvmCvY0jlvIY3m_lG2K7LlwrYI_FHxEwPoEAhZZ1AZFBVocCkZE7gOujY1hwB_E3-2Gz6m_GzCT4twFgw7sOdgqwWbO2Sq_CskoElILt9SPBub_LJpmadgPW8IHFOE7nU-xtNBF23w9e1ajDTTocvBG9VgyFv1YIC7ZOFO2w_G_XtTszTOYhbJeJZvF3Lw46J9nmwBtJXuR1fVC-9ZxznLYePzBCeKmjORk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-forest/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+<h3 class="font-headline-sm text-headline-sm text-pure-white">Patio Exterior</h3>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative group overflow-hidden rounded-[16px] break-inside-avoid cursor-pointer shadow-[0_24px_48px_rgba(38,53,44,0.08)] bg-pure-white">
+<img alt="Quincho Principal" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cozy, rustic outdoor dining area or 'quincho', featuring a large wooden table, warm ambient lighting, and stone walls, perfect for gatherings in a luxurious natural setting." src="https://lh3.googleusercontent.com/aida/AP1WRLs9IGc0l0GY3vyG01DXEiCkzm1Nj_mDEgkSEjlSt6X7ikG2G9nyqVBxx9-wp4u1U3KIRB1_q2xkuD-LlKpNmyT96nqJEi_G8FXMLicuiZblTvO_iW2Chb89a1sfIJBMfmjJRWSlqn4nuopQZk3K_SXR3jgZ89RauF6KfV2mU8LHOIRA77MGBmDkgdB17fxrd5TDAHytccYmG4C6lgqxXnMHr-tzdjUKM0hTRRFnGMXPjbcxPHANRVyVLg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-forest/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+<h3 class="font-headline-sm text-headline-sm text-pure-white">Quincho Principal</h3>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="relative group overflow-hidden rounded-[16px] break-inside-avoid cursor-pointer shadow-[0_24px_48px_rgba(38,53,44,0.08)] bg-pure-white">
+<img alt="Patio Nocturno" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An inviting outdoor space at night, softly illuminated by warm lights, showcasing the rustic elegance and peaceful atmosphere of the mountain lodge." src="https://lh3.googleusercontent.com/aida/AP1WRLskk3y7cg5ue8KQTgI_rtyzLx65xrf7kjb82vl2YzSxlsu_pzvDeDcI-H99Efu8tCPb3WkfKSwJJ-Ec9btXxB2JiITSQr3RTZhJsw5g8IYQp4YujoHGpD4rBo9NJDUK823l-sIcIdgjTWa73lyX14ZtyZemTR2qvd_nOLt5a2ELtCSbM_ZviSh4y7q4y7IKOvj96oTyiKNl-RKBl_F0ze5XNxZViECJoZg8fFROHsSmDO0N3s8Oko5HeZE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-forest/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+<h3 class="font-headline-sm text-headline-sm text-pure-white">Patio Nocturno</h3>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-forest dark:bg-greenish-black full-width mt-section-gap flat">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16 w-full max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2 space-y-6">
+<div class="font-headline-sm text-headline-sm text-pure-white">Vista Montaña</div>
+<p class="font-body-md text-body-md text-surface-variant max-w-md">Tu refugio en las sierras de Balcozna, Catamarca. Mountain Luxury in Balcozna, Catamarca.</p>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-lg text-label-lg text-earth-gold tracking-widest uppercase">Enlaces</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-primary-container dark:text-on-tertiary-container hover:text-secondary-fixed transition-all duration-300 opacity-100 hover:opacity-80 transition-opacity" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container dark:text-on-tertiary-container hover:text-secondary-fixed transition-all duration-300 opacity-100 hover:opacity-80 transition-opacity" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container dark:text-on-tertiary-container hover:text-secondary-fixed transition-all duration-300 opacity-100 hover:opacity-80 transition-opacity" href="#">Location Guide</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container dark:text-on-tertiary-container hover:text-secondary-fixed transition-all duration-300 opacity-100 hover:opacity-80 transition-opacity" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-lg text-label-lg text-earth-gold tracking-widest uppercase">Contacto</h4>
+<ul class="space-y-4">
+<li class="font-body-md text-body-md text-on-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span> Balcozna, Catamarca
+                    </li>
+<li class="font-body-md text-body-md text-on-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="phone">phone</span> +54 9 383 494-6767
+                    </li>
+</ul>
+</div>
+</div>
+<div class="border-t border-on-primary-container/20 mt-8 py-8 text-center">
+<p class="font-label-md text-label-md text-on-primary-container">© 2024 Vista Montaña. Mountain Luxury in Balcozna, Catamarca.</p>
+</div>
+</footer>
+</body></html>

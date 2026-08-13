@@ -3,6 +3,21 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Script from "next/script";
+import { Inter, Playfair_Display } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Vista Montaña - Hospedaje en Balcozna",
@@ -12,11 +27,11 @@ export const metadata = {
   openGraph: {
     title: "Vista Montaña - Hospedaje en Balcozna",
     description: "Tu refugio en las sierras de Catamarca. Alojamiento cómodo cerca de El Saltón.",
-    url: "https://vistamontanas.netlify.app/",
+    url: "https://tu-dominio.com",
     siteName: "Vista Montaña",
     images: [
       {
-        url: "/logo-vistamontana.png",
+        url: "/logo-montana.png",
         width: 800,
         height: 800,
         alt: "Hospedaje Vista Montaña",
@@ -29,7 +44,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Vista Montaña - Hospedaje en Balcozna",
     description: "Tu refugio en las sierras de Catamarca",
-    images: ["/logo-vistamontana.png"],
+    images: ["/logo-montana.png"],
   },
   icons: {
     icon: [
@@ -42,22 +57,31 @@ export const metadata = {
   },
 };
 
-
 export default function RootLayout({ children }) {
   const GTM_ID = 'GTM-NRXTQFF3';
+  const GA_MEASUREMENT_ID = 'G-SJD2YZVVEG';
 
   return (
-    <html lang="es">
+    <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         {/* Favicons */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
-        
-        {/* Google Tag Manager - HEAD */}
+
+        {/* Material Symbols (iconografía sin emojis) */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        />
+
+        {/* 
+          Google Tag Manager - Carga DESPUÉS de que el contenido sea interactivo
+          lazyOnload = Se carga cuando el navegador está idle (ahorra ~250KB inicial)
+        */}
         <Script
           id="google-tag-manager"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -68,8 +92,28 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+
+        {/* Google Analytics 4 - También con carga diferida */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="lazyOnload"
+        />
+        <Script
+          id="google-analytics"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}', {
+                page_path: window.location.pathname,
+              });
+            `,
+          }}
+        />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-gray-900">
+      <body className="min-h-screen flex flex-col bg-warm-beige text-on-surface font-body antialiased">
         {/* Google Tag Manager (noscript) - BODY */}
         <noscript>
           <iframe
@@ -81,7 +125,7 @@ export default function RootLayout({ children }) {
         </noscript>
 
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 pt-20">
           {children}
         </main>
         <Footer />

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vista Montaña - Alojamientos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#26352c",
+                        "on-tertiary-fixed-variant": "#434844",
+                        "deep-forest": "#26352C",
+                        "on-surface": "#1c1c16",
+                        "on-surface-variant": "#434844",
+                        "surface": "#fdf9f0",
+                        "surface-tint": "#526258",
+                        "on-secondary-fixed-variant": "#604111",
+                        "tertiary-fixed": "#dfe4de",
+                        "primary-fixed": "#d5e7da",
+                        "on-primary-container": "#8d9e92",
+                        "tertiary-fixed-dim": "#c3c8c3",
+                        "inverse-primary": "#b9cbbe",
+                        "surface-container-low": "#f7f3ea",
+                        "pure-white": "#FFFFFF",
+                        "surface-container": "#f1eee5",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#3b4a41",
+                        "tertiary": "#191e1b",
+                        "on-primary-fixed": "#101f16",
+                        "on-secondary-container": "#795725",
+                        "tertiary-container": "#2e3330",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fecf93",
+                        "inverse-on-surface": "#f4f0e7",
+                        "surface-variant": "#e6e2d9",
+                        "secondary": "#7a5826",
+                        "outline-variant": "#c3c8c2",
+                        "secondary-fixed-dim": "#ecbf83",
+                        "on-background": "#1c1c16",
+                        "surface-dim": "#dddad1",
+                        "warm-beige": "#F5F1E8",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#31302b",
+                        "surface-container-high": "#ece8df",
+                        "secondary-fixed": "#ffddb4",
+                        "on-error": "#ffffff",
+                        "primary": "#112018",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#fdf9f0",
+                        "on-tertiary-fixed": "#181d1a",
+                        "primary-fixed-dim": "#b9cbbe",
+                        "surface-container-highest": "#e6e2d9",
+                        "background": "#fdf9f0",
+                        "outline": "#737874",
+                        "on-tertiary-container": "#969b96",
+                        "greenish-black": "#151A17",
+                        "error": "#ba1a1a",
+                        "earth-gold": "#C49A62",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ambient-shadow {
+            box-shadow: 0 24px 48px -12px rgba(38, 53, 44, 0.08);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(38, 53, 44, 0.4), rgba(38, 53, 44, 0.8));
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-deep-forest/80 backdrop-blur-md docked full-width top-0 sticky z-50 bg-transparent shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-semibold text-deep-forest dark:text-primary-fixed" href="/">Vista Montaña</a>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="/">Home</a>
+<a class="text-primary dark:text-primary-fixed border-b border-earth-gold pb-1 hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="/alquileres">Accommodations</a>
+<a class="text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="/galeria">Gallery</a>
+<a class="text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="/turismo">Tourism</a>
+<a class="text-on-surface-variant dark:text-on-primary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300 font-label-lg text-label-lg scale-100 hover:scale-[1.02] transition-transform duration-200" href="/contacto">Contact</a>
+</div>
+<a class="hidden md:inline-flex items-center justify-center px-6 py-3 bg-deep-forest text-pure-white rounded-lg font-label-lg text-label-lg hover:bg-opacity-90 transition-all duration-300" href="/alquileres">
+                Book Your Stay
+            </a>
+<button class="md:hidden text-deep-forest">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[60vh] min-h-[500px] w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A breathtaking sunset view over the Sierra mountains in Catamarca, with soft warm light illuminating the rugged peaks and deep valleys. The scene is majestic and serene, reflecting the premium rustic aesthetic of Vista Montaña." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmBpc0_ND1peKA1zf3Rlc0d-_sF_QwOcc29LITxL1eVnF2nqxxQtnfFhQPUCQlbDdGPKs2W_jQITpwK2CDehRTv4R5RQ6z6tTh4tzjsVI_umD3nQNL8yj-WmGQweGCmqXJMjphJQ6iaqOyEMP-uixW7PCH-DkC_j1EV6nXo_1fGcEB5akIKHaf6B7E1UNoWcMQAbiSbtaQ3lE_YbSFs4gpdakHBTar-amlWXXNN3c_IZWbvun_48Lv')"></div>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-pure-white mb-6">Nuestros Alojamientos</h1>
+<p class="font-body-lg text-body-lg text-pure-white/90 max-w-2xl mx-auto">
+                    Elegí entre nuestras habitaciones individuales o alquilá la casa completa para tu grupo. Todas las opciones incluyen acceso a las áreas comunes y vistas espectaculares.
+                </p>
+</div>
+</section>
+<!-- Accommodations Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Casa Completa (Bento style feature) -->
+<div class="mb-gutter bg-surface-container rounded-[16px] overflow-hidden flex flex-col md:flex-row ambient-shadow">
+<div class="md:w-1/2 h-[400px] md:h-auto relative">
+<img class="w-full h-full object-cover" data-alt="A beautifully appointed large rustic mountain house exterior and interior mix, featuring natural stone, warm wood accents, and large windows looking out to the forest. Premium cozy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRxdunb3p1a0E0-WgAMIU_oW6jFFk_198XlI4VcpbopAJFWAC4nZDxlhHT3lMo4L4WOQhnl8ZAdmUH8sQq0ICo6FqwWLKxWYc4LvxEwBhmD3Wocp8_LsQFNfZYqmMqZrNr2l-2hI5KcPSm0k2np6GBkw6xSyi0ssN7fkXbZCw1D8gXCe5haslpQG__jFFkISGlnnwClqaEYRevCTd_pTKwyAIbhCjo6VuILjNf0uhLoiFMGZQlmIJs"/>
+</div>
+<div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<div class="flex items-center space-x-2 mb-4 text-earth-gold">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Casa Completa</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4">Casa Completa Vista Montaña</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Alquila toda la casa: 3 habitaciones, cocina, living, jardín y estacionamiento. Ideal para familias o grupos grandes que buscan privacidad y confort absoluto.
+                    </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-3 text-deep-forest">group</span>
+<span>Capacidad: Hasta 9 personas</span>
+</li>
+<li class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-3 text-deep-forest">bed</span>
+<span>3 Habitaciones completas</span>
+</li>
+<li class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-3 text-deep-forest">kitchen</span>
+<span>Cocina equipada completa</span>
+</li>
+<li class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-3 text-deep-forest">outdoor_grill</span>
+<span>Quincho con parrilla</span>
+</li>
+</ul>
+<div class="flex flex-col sm:flex-row items-center justify-between mt-auto">
+<div class="mb-4 sm:mb-0">
+<span class="block font-label-md text-label-md text-on-surface-variant uppercase">Precio por noche</span>
+<span class="font-headline-md text-headline-md text-deep-forest">$150,000</span>
+</div>
+<a class="w-full sm:w-auto px-8 py-4 bg-deep-forest text-pure-white rounded-lg font-label-lg text-label-lg text-center hover:bg-opacity-90 transition-all duration-300" href="/alquileres/1">
+                            Reservar Casa
+                        </a>
+</div>
+</div>
+</div>
+<!-- Habitaciones Individuales Grid -->
+<div class="mt-section-gap">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4">Habitaciones Individuales</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                        Todas las habitaciones incluyen acceso a cocina, living, quincho, baños compartidos y conexión WiFi Starlink de alta velocidad.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Room 1 -->
+<div class="bg-pure-white rounded-[16px] overflow-hidden ambient-shadow flex flex-col group">
+<div class="h-64 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="A cozy, rustic bedroom with a large window framing a stunning mountain peak view. Crisp white linens on a warm wooden bed frame, bathed in soft morning light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDm3TzZQIBlTk1IgcTR9p7TNkEQB0OGmalul1PWhuYbSze5xDKMr0q8hz6zVjh4-DhMTSMMEhhy4cbYyjfolRlh3JwVSnh2yMByzT3KJ5A8ZePAxoHhDY5VfmbrbWMZ0kitIYsdB96vVmvBEpsxJUCSRZomYtYKhjhsM6tp2PgnWNvAbmMEW4VdztVIehFwvE6JGNQ6qnUYdVYB3EDCRvmRK6FbHJg13xUbkt0jpjQhTf-nWMc6WzL6')"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest">Habitación Montaña</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Vista a las montañas</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 mb-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold">group</span>
+<span class="font-label-md text-label-md">Hasta 2 personas</span>
+</div>
+<div class="mt-auto pt-6 border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="block font-headline-sm text-headline-sm text-deep-forest">$20,000</span>
+<span class="font-label-md text-label-md text-on-surface-variant">por persona / noche</span>
+</div>
+<a class="px-6 py-2 border border-earth-gold/30 text-earth-gold rounded-lg font-label-lg text-label-lg hover:bg-earth-gold hover:text-pure-white transition-all duration-300" href="/alquileres/2">
+                                    Ver Detalles
+                                </a>
+</div>
+</div>
+</div>
+<!-- Room 2 -->
+<div class="bg-pure-white rounded-[16px] overflow-hidden ambient-shadow flex flex-col group">
+<div class="h-64 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="A spacious rustic bedroom designed for four people, featuring sturdy wooden beds, warm beige walls, and large windows looking out over a green valley." style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLsfbocKY5UT02Yq6jvBpmt7obdzCH_YBimRCxZYj6fQNj446wCVxUQ_qc0YvfLXhURRRSrcaIAOkcgcAmcFyXFxRabJRt40EgV-bSdH0jxRJ_yp6RnogIKGNtY1-UL5W5fgMWdB9l9A-CXDd9ovkdpTxXJwnSZpRsXJdClvJCmxNTypHFV2aF4YTh9E6ui-7xDjoG7L33H3el13hngTQWmg2riC36hD5cPcNCWgRzEYvAwOAualgECVUsU')"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest">Habitación Valle</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Vista a las montañas</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 mb-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold">group</span>
+<span class="font-label-md text-label-md">Hasta 4 personas</span>
+</div>
+<div class="mt-auto pt-6 border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="block font-headline-sm text-headline-sm text-deep-forest">$20,000</span>
+<span class="font-label-md text-label-md text-on-surface-variant">por persona / noche</span>
+</div>
+<a class="px-6 py-2 border border-earth-gold/30 text-earth-gold rounded-lg font-label-lg text-label-lg hover:bg-earth-gold hover:text-pure-white transition-all duration-300" href="/alquileres/3">
+                                    Ver Detalles
+                                </a>
+</div>
+</div>
+</div>
+<!-- Room 3 -->
+<div class="bg-pure-white rounded-[16px] overflow-hidden ambient-shadow flex flex-col group">
+<div class="h-64 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="A comfortable rustic bedroom for three people, with views of the approaching road and surrounding forest. Warm natural light and simple, elegant furnishings." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHNsdkcqoDD3WHPXwHh0UPUopTs83V4TeW91yal-XXpkHVGmc5HGlkMAHP6Ywml-j82gtTucsO99wG4udsWmuGy9DrHRujv96s-7RptrVGxMVQZHcFsKxIWBom_yh9qCRHcISoU3M_8lyD8b6mEOh1Lvr0iXeeKT-7-BJi7J8svbQxGGSSwvVzUNmjBhgXcaYkmYxoYCTNI9VuZlqRzI60AUnzGQaZHta8lYLp717--tdC8_VcX6oA')"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-deep-forest">Habitación Cascada</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Vista a la ruta</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 mb-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-earth-gold">group</span>
+<span class="font-label-md text-label-md">Hasta 3 personas</span>
+</div>
+<div class="mt-auto pt-6 border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="block font-headline-sm text-headline-sm text-deep-forest">$20,000</span>
+<span class="font-label-md text-label-md text-on-surface-variant">por persona / noche</span>
+</div>
+<a class="px-6 py-2 border border-earth-gold/30 text-earth-gold rounded-lg font-label-lg text-label-lg hover:bg-earth-gold hover:text-pure-white transition-all duration-300" href="/alquileres/4">
+                                    Ver Detalles
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Amenities Section -->
+<section class="bg-surface-container py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4">Servicios Incluidos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Comodidades pensadas para una estadía perfecta en la montaña.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-warm-beige flex items-center justify-center mb-4 text-deep-forest border border-earth-gold/20">
+<span class="material-symbols-outlined" style="font-size: 32px;">wifi</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-deep-forest mb-2">WiFi Starlink</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conexión satelital de alta velocidad en todo el predio.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-warm-beige flex items-center justify-center mb-4 text-deep-forest border border-earth-gold/20">
+<span class="material-symbols-outlined" style="font-size: 32px;">kitchen</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-deep-forest mb-2">Cocina Equipada</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Totalmente a disposición con vajilla y electrodomésticos.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-warm-beige flex items-center justify-center mb-4 text-deep-forest border border-earth-gold/20">
+<span class="material-symbols-outlined" style="font-size: 32px;">outdoor_grill</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-deep-forest mb-2">Quincho y Parrilla</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Espacio ideal para asados y reuniones al aire libre.</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-warm-beige flex items-center justify-center mb-4 text-deep-forest border border-earth-gold/20">
+<span class="material-symbols-outlined" style="font-size: 32px;">local_parking</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-deep-forest mb-2">Estacionamiento</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Espacio seguro y gratuito dentro de la propiedad.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-forest dark:bg-greenish-black full-width mt-section-gap no borders, tonal layering flat">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 w-full max-w-container-max mx-auto text-pure-white dark:text-surface-variant font-body-md text-body-md">
+<div class="col-span-1 md:col-span-1">
+<h3 class="font-headline-sm text-headline-sm text-pure-white mb-6">Hospedaje Vista Montaña</h3>
+<p class="text-on-primary-container dark:text-on-tertiary-container mb-6">Tu refugio en las sierras de Balcozna, Catamarca.</p>
+<div class="flex space-x-4">
+<!-- Social placeholders -->
+<a class="text-pure-white opacity-100 hover:opacity-80 transition-opacity" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-pure-white mb-6 uppercase tracking-widest">Contacto</h4>
+<ul class="space-y-4 text-on-primary-container dark:text-on-tertiary-container">
+<li class="flex items-start">
+<span class="material-symbols-outlined mr-2 text-earth-gold text-sm">location_on</span>
+<a class="hover:text-secondary-fixed transition-all duration-300" href="#">Balcozna, Catamarca</a>
+</li>
+<li class="flex items-center">
+<span class="material-symbols-outlined mr-2 text-earth-gold text-sm">call</span>
+<a class="hover:text-secondary-fixed transition-all duration-300" href="tel:+5493834946767">+54 9 383 494-6767</a>
+</li>
+<li class="flex items-center">
+<span class="material-symbols-outlined mr-2 text-earth-gold text-sm">mail</span>
+<a class="hover:text-secondary-fixed transition-all duration-300" href="mailto:hospedajevistamontana@gmail.com">Email Us</a>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-pure-white mb-6 uppercase tracking-widest">Enlaces</h4>
+<ul class="space-y-4 text-on-primary-container dark:text-on-tertiary-container">
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="/alquileres">Reservar</a></li>
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="/turismo">Lugares turísticos</a></li>
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="/contacto">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-pure-white mb-6 uppercase tracking-widest">Legal</h4>
+<ul class="space-y-4 text-on-primary-container dark:text-on-tertiary-container">
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="#">Terms of Service</a></li>
+<li><a class="hover:text-secondary-fixed transition-all duration-300" href="#">Location Guide</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 px-margin-mobile md:px-margin-desktop py-8 w-full max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center text-on-primary-container dark:text-on-tertiary-container font-label-md text-label-md">
+<p>© 2024 Vista Montaña. Mountain Luxury in Balcozna, Catamarca.</p>
+<p class="mt-4 md:mt-0">Desarrollado por Gonzalo Romero</p>
+</div>
+</footer>
+</body></html>

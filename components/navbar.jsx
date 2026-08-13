@@ -5,144 +5,93 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
 
+const LINKS = [
+  { href: "/", label: "Inicio" },
+  { href: "/alquileres", label: "Alojamientos" },
+  { href: "/galeria", label: "Galería" },
+  { href: "/turismo", label: "Turismo" },
+  { href: "/contacto", label: "Contacto" },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
   const isActive = (path) => pathname === path;
 
-  const linkClass = (href) =>
-    pathname === href
-      ? "font-semibold"
-      : "hover:opacity-80";
-
   return (
-    <nav className="border-b backdrop-blur-md sticky top-0 z-50 shadow-md" style={{ backgroundColor: '#656B5B' }}>
-      <div className="container mx-auto flex justify-between items-center py-4 px-4">
-        <Link href="/" className="flex items-center space-x-3 group">
-          <div className="relative">
-            <div className="absolute inset-0 bg-white opacity-20 blur-xl rounded-full group-hover:opacity-30 transition-opacity duration-300"></div>
-            <Image
-              src="/logo-montana.png"
-              alt="Hospedaje Vista Montaña"
-              width={64}
-              height={64}
-              className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110 relative z-10"
-            />
-          </div>
-          <span className="text-2xl font-bold text-white transition-all duration-300">
-            Vista Montaña
-          </span>
+    <nav className="fixed top-0 w-full z-50 bg-warm-beige/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+      <div className="flex justify-between items-center px-6 md:px-10 max-w-[1200px] mx-auto h-20">
+        <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Image
+            src="/logo-vistamontana.png"
+            alt="Hospedaje Vista Montaña"
+            width={56}
+            height={56}
+            className="h-14 w-14 object-cover rounded-full"
+            priority
+          />
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-6 text-lg text-white">
-          <Link 
-            href="/" 
-            className={`${linkClass("/")} transition-all duration-300 hover:scale-105 transform`}
+        <div className="hidden md:flex gap-8 items-center">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-[14px] font-semibold tracking-[0.1em] uppercase transition-colors pb-1 ${
+                isActive(link.href)
+                  ? "text-earth-gold border-b-2 border-earth-gold"
+                  : "text-on-surface-variant hover:text-deep-forest"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/contacto"
+            className="bg-deep-forest text-pure-white px-6 py-3 rounded-lg text-[14px] font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity"
           >
-            Inicio
-          </Link>
-          <Link 
-            href="/alquileres" 
-            className={`${linkClass("/alquileres")} transition-all duration-300 hover:scale-105 transform`}
-          >
-            Alquileres
-          </Link>
-          <Link 
-            href="/galeria" 
-            className={`${linkClass("/galeria")} transition-all duration-300 hover:scale-105 transform`}
-          >
-            Galería
-          </Link>
-          <Link 
-            href="/turismo" 
-            className={`${linkClass("/turismo")} transition-all duration-300 hover:scale-105 transform`}
-          >
-            Turismo
-          </Link>
-          <Link 
-            href="/contacto" 
-            className={`${linkClass("/contacto")} transition-all duration-300 hover:scale-105 transform`}
-          >
-            Contacto
+            Reservar
           </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-white hover:opacity-80 transition-opacity"
+          className="md:hidden text-deep-forest"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Menú"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          <span className="material-symbols-outlined text-[32px]">
+            {isOpen ? "close" : "menu"}
+          </span>
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden px-4 py-4 animate-slide-down" style={{ backgroundColor: '#4a5544' }}>
-          <div className="flex flex-col space-y-3">
-            <Link
-              href="/"
-              className={`py-2 px-3 rounded-lg transition-colors text-white ${
-                isActive("/")
-                  ? "bg-white bg-opacity-20 font-semibold"
-                  : "hover:bg-white hover:bg-opacity-10"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/alquileres"
-              className={`py-2 px-3 rounded-lg transition-colors text-white ${
-                isActive("/alquileres")
-                  ? "bg-white bg-opacity-20 font-semibold"
-                  : "hover:bg-white hover:bg-opacity-10"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              Alquileres
-            </Link>
-            <Link
-              href="/galeria"
-              className={`py-2 px-3 rounded-lg transition-colors text-white ${
-                isActive("/galeria")
-                  ? "bg-white bg-opacity-20 font-semibold"
-                  : "hover:bg-white hover:bg-opacity-10"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              Galería
-            </Link>
-            <Link
-              href="/turismo"
-              className={`py-2 px-3 rounded-lg transition-colors text-white ${
-                isActive("/turismo")
-                  ? "bg-white bg-opacity-20 font-semibold"
-                  : "hover:bg-white hover:bg-opacity-10"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              Turismo
-            </Link>
+        <div className="md:hidden px-6 py-6 bg-warm-beige border-t border-outline-variant/30 animate-slide-down">
+          <div className="flex flex-col space-y-2">
+            {LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`py-3 px-4 rounded-lg text-[14px] font-semibold tracking-[0.1em] uppercase transition-colors ${
+                  isActive(link.href)
+                    ? "bg-deep-forest/10 text-earth-gold"
+                    : "text-on-surface-variant hover:bg-deep-forest/5"
+                }`}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
             <Link
               href="/contacto"
-              className={`py-2 px-3 rounded-lg transition-colors text-white ${
-                isActive("/contacto")
-                  ? "bg-white bg-opacity-20 font-semibold"
-                  : "hover:bg-white hover:bg-opacity-10"
-              }`}
+              className="mt-2 text-center bg-deep-forest text-pure-white px-6 py-3 rounded-lg text-[14px] font-semibold tracking-[0.1em] uppercase"
               onClick={() => setIsOpen(false)}
             >
-              Contacto
+              Reservar
             </Link>
           </div>
         </div>
