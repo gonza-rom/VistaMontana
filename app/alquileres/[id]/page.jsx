@@ -4,6 +4,53 @@ import Image from "next/image";
 import Link from "next/link";
 import ImageGallery from "@/components/ImageGallery";
 
+const AMENITIES_CASA = [
+  {
+    icon: "bed",
+    title: "3 Habitaciones",
+    items: ["5 camas individuales", "2 camas dobles"],
+  },
+  {
+    icon: "restaurant",
+    title: "Cocina Equipada",
+    items: ["Horno, vasos, platos y cubiertos", "Utensilios completos de cocina"],
+  },
+  {
+    icon: "chair",
+    title: "Sala de Estar",
+    items: ["Mesa, sillas y TV con DirecTV"],
+  },
+  {
+    icon: "outdoor_grill",
+    title: "Quincho Contiguo",
+    items: ["Parrilla con mesada", "Grifo y bacha para mayor comodidad"],
+  },
+  {
+    icon: "shower",
+    title: "2 Baños Completos",
+    items: ["Agua caliente con tanque"],
+  },
+  {
+    icon: "wifi",
+    title: "Extras",
+    items: ["WiFi Starlink — Internet de alta velocidad", "Galpón de chapa para disfrutar de la lluvia"],
+  },
+];
+
+const AMENITIES_HABITACION = [
+  {
+    icon: "check_circle",
+    title: "Acceso a Áreas Comunes",
+    items: [
+      "WiFi Starlink — Internet de alta velocidad",
+      "Cocina equipada completa",
+      "Sala de estar con TV DirecTV",
+      "Quincho con parrilla",
+      "Baños con agua caliente",
+    ],
+  },
+];
+
 export default async function AlquilerDetalle({ params }) {
   const { id } = await params;
   const db = supabase();
@@ -19,231 +66,162 @@ export default async function AlquilerDetalle({ params }) {
     notFound();
   }
 
-  // Determinar las fotos según el tipo
   let fotos = [];
-  if (alquiler.tipo === 'casa') {
-    fotos = [
-      'quincho-2.avif',
-      'patio-5.webp',
-      'patio-6.avif',
-      'habitacion-1.avif',
-      'habitacion-2.avif',
-      'habitacion-3.avif'
-    ];
+  if (alquiler.tipo === "casa") {
+    fotos = ["patio-6.avif", "patio-5.webp", "quincho.webp", "habitacion-1.avif", "habitacion-2.avif", "habitacion-3.avif"];
   } else if (alquiler.fotos) {
     try {
-      const fotosArray = typeof alquiler.fotos === 'string'
-        ? JSON.parse(alquiler.fotos)
-        : alquiler.fotos;
-      
+      const fotosArray = typeof alquiler.fotos === "string" ? JSON.parse(alquiler.fotos) : alquiler.fotos;
       if (Array.isArray(fotosArray)) {
-        fotos = fotosArray.map(foto => {
-          const fileName = foto.split('/').pop();
-          return fileName;
-        });
+        fotos = fotosArray.map((foto) => foto.split("/").pop());
       }
-    } catch (e) {
-      console.error('Error parseando fotos:', e);
-      fotos = ['habitacion-1.avif'];
+    } catch {
+      fotos = ["habitacion-1.avif"];
     }
   }
+  if (fotos.length === 0) fotos = ["habitacion-1.avif"];
+
+  const esCasa = alquiler.tipo === "casa";
+  const amenities = esCasa ? AMENITIES_CASA : AMENITIES_HABITACION;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-16">
-      <div className="container mx-auto px-4 py-8">
-        <Link
-          href="/alquileres"
-          className="mb-8 inline-flex items-center text-gray-600 hover:text-gray-900 transition-colors duration-300 group"
-        >
-          <svg className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          <span className="font-medium">Volver a alojamientos</span>
-        </Link>
+    <div>
+      {/* Hero */}
+      <section className="relative min-h-[60vh] md:min-h-[80vh] w-full -mt-20 flex items-end overflow-hidden pb-16 md:pb-24 pt-32">
+        <Image
+          src={`/${fotos[0]}`}
+          alt={alquiler.nombre}
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/50 to-transparent" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2 space-y-8">
-            <div className="animate-slide-up">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">{alquiler.nombre}</h1>
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <span className={`px-5 py-2 rounded-full font-semibold shadow-md ${
-                  alquiler.tipo === 'casa'
-                    ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white'
-                    : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white'
-                }`}>
-                  {alquiler.tipo === 'casa' ? '🏠 Casa Completa' : '🛏️ Habitación'}
+        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-10">
+          <Link href="/alquileres" className="inline-flex items-center gap-2 text-pure-white/80 hover:text-pure-white mb-8 transition-colors">
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span className="text-[14px] font-semibold tracking-[0.1em] uppercase">Volver a alojamientos</span>
+          </Link>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+            <div className="md:col-span-8">
+              <div className="flex flex-wrap gap-3 mb-6">
+                <span className="bg-warm-beige/20 backdrop-blur-sm border border-warm-beige/30 text-pure-white px-4 py-2 rounded-full text-[12px] font-semibold tracking-[0.1em] uppercase inline-flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[16px]">{esCasa ? "home" : "bed"}</span>
+                  {esCasa ? "Casa Completa" : "Habitación"}
                 </span>
-                <span className="flex items-center text-gray-700 font-medium">
-                  <span className="text-2xl mr-2">👥</span>
+                <span className="bg-warm-beige/20 backdrop-blur-sm border border-warm-beige/30 text-pure-white px-4 py-2 rounded-full text-[12px] font-semibold tracking-[0.1em] uppercase inline-flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[16px]">group</span>
                   Hasta {alquiler.capacidad} personas
                 </span>
               </div>
-              <div className="inline-block bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-200 rounded-2xl px-8 py-4 mb-8">
-                <div className="text-4xl font-bold text-gradient-sierra">
-                  ${parseFloat(alquiler.precio_por_noche).toLocaleString()}
-                </div>
-                <div className="text-sm text-gray-600 font-medium">por noche</div>
-              </div>
+              <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white drop-shadow-md">
+                {alquiler.nombre}
+              </h1>
             </div>
-
-            {/* Galería de Imágenes */}
-            {fotos.length > 0 && <ImageGallery fotos={fotos} nombre={alquiler.nombre} />}
-
-            {/* Amenities Section */}
-            <div className="bg-white rounded-2xl shadow-lg p-8 animate-slide-up stagger-2">
-              <h2 className="text-2xl font-bold mb-6 flex items-center text-gray-900">
-                <span className="text-3xl mr-3">✨</span>
-                Características y Comodidades
-              </h2>
-
-              {alquiler.tipo === 'casa' ? (
-                <div className="space-y-6">
-                  {/* Video */}
-                  <div className="mb-6">
-                    <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-square">
-                      <iframe
-                        className="absolute top-0 left-0 w-full h-full"
-                        src="https://www.youtube.com/embed/y8SgfCrdxME"
-                        title="Hospedaje Vista Montaña"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      ></iframe>
-                    </div>
-                  </div>
-
-                  <div className="border-l-4 border-purple-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">🛏️</span>3 Habitaciones Acogedoras
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span>5 camas individuales</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>2 camas dobles</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border-l-4 border-orange-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">🍳</span>Cocina Totalmente Equipada
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Horno, vasos, platos y cubiertos</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Utensilios completos de cocina</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border-l-4 border-blue-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">📺</span>Sala de Estar
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Mesa, sillas y TV con DirecTV</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border-l-4 border-red-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">🔥</span>Quincho Contiguo
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Parrilla con mesada</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Grifo y bacha para mayor comodidad</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border-l-4 border-cyan-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">🚿</span>2 Baños Completos
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Agua caliente con tanque</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border-l-4 border-green-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">🌟</span>Extras
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span><strong>WiFi Starlink</strong> - Internet de alta velocidad</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Galpón de chapa para disfrutar de la lluvia</span></li>
-                    </ul>
-                  </div>
+            <div className="md:col-span-4 flex flex-col items-start md:items-end mt-4 md:mt-0">
+              <div className="bg-pure-white/10 backdrop-blur-md border border-pure-white/20 rounded-xl p-6 w-full md:w-auto text-left md:text-right">
+                <div className="text-[12px] font-semibold tracking-[0.1em] uppercase text-earth-gold mb-1">Precio</div>
+                <div className="font-display text-[32px] leading-[40px] text-pure-white mb-1">
+                  ${parseFloat(alquiler.precio_por_noche).toLocaleString("es-AR")}
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="border-l-4 border-green-500 pl-4">
-                    <h3 className="font-bold text-lg mb-3 flex items-center text-gray-900">
-                      <span className="text-2xl mr-2">✨</span>Acceso a Áreas Comunes
-                    </h3>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-start"><span className="mr-2">•</span><span><strong>WiFi Starlink</strong> - Internet de alta velocidad</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Cocina equipada completa</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Sala de estar con TV DirecTV</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Quincho con parrilla</span></li>
-                      <li className="flex items-start"><span className="mr-2">•</span><span>Baños con agua caliente</span></li>
-                    </ul>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="bg-white rounded-2xl shadow-lg p-8 animate-slide-up stagger-2">
-              <h2 className="text-2xl font-bold mb-4 flex items-center text-gray-900">
-                <span className="text-3xl mr-3">📝</span>
-                Descripción
-              </h2>
-              <p className="text-gray-700 leading-relaxed text-lg">
-                {alquiler.descripcion || 'Alojamiento cómodo con todas las comodidades necesarias para una estadía placentera.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-1">
-            <div className="sticky top-24 bg-white rounded-2xl shadow-2xl p-8 border border-gray-100 animate-slide-up stagger-2">
-              <h3 className="text-2xl font-bold mb-6 text-gradient-sierra">
-                Información de Contacto
-              </h3>
-              
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                Para consultar disponibilidad y realizar tu reserva, contactanos por WhatsApp o email.
-              </p>
-
-              <div className="space-y-4 mb-8">
-                <a
-                  href="https://wa.me/5493834946767"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 w-full py-4 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover-glow"
-                >
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                  </svg>
-                  Contactar por WhatsApp
-                </a>
-
-                <Link
-                  href="/contacto"
-                  className="flex items-center justify-center gap-3 w-full py-4 text-white rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover-glow"
-                  style={{ backgroundColor: '#656B5B' }}
-                >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  Enviar Email
-                </Link>
-              </div>
-
-              <div className="border-t pt-6">
-                <p className="text-sm text-gray-500 text-center">
-                  <strong>Teléfono:</strong><br />
-                  +54 9 383 494-6767
-                </p>
+                <div className="text-[13px] text-warm-beige/70">{esCasa ? "por noche" : "por persona / noche"}</div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Contenido */}
+      <section className="py-24 w-full max-w-[1200px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          {/* Columna izquierda */}
+          <div className="md:col-span-4">
+            <div className="md:sticky md:top-32">
+              <h2 className="font-display text-[24px] leading-[32px] text-deep-forest mb-6">Descripción</h2>
+              <p className="text-[16px] leading-[28px] text-on-surface-variant mb-8">
+                {alquiler.descripcion || "Alojamiento cómodo con todas las comodidades necesarias para una estadía placentera."}
+              </p>
+
+              <div className="bg-pure-white rounded-2xl p-8 ambient-shadow border border-surface-variant">
+                <h3 className="font-display text-[20px] leading-[28px] text-deep-forest mb-4">Contacto y Reservas</h3>
+                <p className="text-[14px] leading-[24px] text-on-surface-variant mb-6">
+                  Para consultar disponibilidad y realizar tu reserva, contactanos por WhatsApp o email.
+                </p>
+                <div className="flex flex-col gap-4">
+                  <a
+                    href="https://wa.me/5493834946767"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-3 bg-deep-forest text-pure-white rounded-lg px-6 py-4 text-[14px] font-semibold tracking-[0.05em] uppercase transition-transform hover:scale-[1.02]"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">chat</span>
+                    Contactar por WhatsApp
+                  </a>
+                  <Link
+                    href="/contacto"
+                    className="flex items-center justify-center gap-3 bg-transparent border border-outline-variant text-earth-gold rounded-lg px-6 py-4 text-[14px] font-semibold tracking-[0.05em] uppercase transition-colors hover:border-earth-gold"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">mail</span>
+                    Enviar Email
+                  </Link>
+                </div>
+                <div className="mt-8 pt-6 border-t border-surface-variant">
+                  <div className="text-[12px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-2">Teléfono</div>
+                  <div className="text-[16px] text-deep-forest font-semibold">+54 9 383 494-6767</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Columna derecha */}
+          <div className="md:col-span-8 md:pl-8">
+            <h2 className="font-display text-[24px] leading-[32px] text-deep-forest mb-12">Características y Comodidades</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-8">
+              {amenities.map((item) => (
+                <div key={item.title} className="flex flex-col gap-4">
+                  <div className="w-12 h-12 rounded-full bg-warm-beige border border-earth-gold/30 flex items-center justify-center text-deep-forest">
+                    <span className="material-symbols-outlined">{item.icon}</span>
+                  </div>
+                  <h3 className="font-display text-[20px] leading-[28px] text-deep-forest">{item.title}</h3>
+                  <ul className="flex flex-col gap-2 text-[15px] leading-[26px] text-on-surface-variant">
+                    {item.items.map((line) => (
+                      <li key={line} className="flex items-start gap-3">
+                        <span className="text-earth-gold mt-1">•</span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Galería de espacios */}
+      <section className="py-24 bg-surface-container-low w-full">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+          <div className="flex flex-col md:flex-row justify-between md:items-end mb-12 gap-4">
+            <div>
+              <h2 className="font-display text-[24px] leading-[32px] text-deep-forest mb-2">Galería de Espacios</h2>
+              <p className="text-[16px] leading-[28px] text-on-surface-variant max-w-2xl">
+                Conocé cada rincón antes de tu llegada.
+              </p>
+            </div>
+            <Link
+              href="/galeria"
+              className="text-[14px] font-semibold tracking-[0.1em] uppercase text-earth-gold inline-flex items-center gap-2 hover:text-deep-forest transition-colors border-b border-earth-gold/30 pb-1 w-fit"
+            >
+              Ver galería completa
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </Link>
+          </div>
+
+          <ImageGallery fotos={fotos} nombre={alquiler.nombre} />
+        </div>
+      </section>
     </div>
   );
 }

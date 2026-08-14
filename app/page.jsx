@@ -212,7 +212,7 @@ export default async function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden h-[500px] ambient-shadow">
             <Image
-              src="/salton-3.avif"
+              src="/salton-2.avif"
               alt="Cascada El Saltón en Balcozna"
               fill
               className="object-cover"
@@ -313,7 +313,7 @@ export default async function Home() {
         <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[800px]">
           <Link href="/galeria" className="md:col-span-2 md:row-span-2 rounded-2xl overflow-hidden relative group ambient-shadow h-[400px] md:h-auto">
             <Image
-              src="/patio-1.avif"
+              src="/patio-6.avif"
               alt="Patio principal del hospedaje"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -325,7 +325,7 @@ export default async function Home() {
           </Link>
           <Link href="/galeria" className="rounded-2xl overflow-hidden relative group h-[250px] md:h-auto">
             <Image
-              src="/quincho.avif"
+              src="/quincho-3.avif"
               alt="Quincho con parrilla"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -343,7 +343,7 @@ export default async function Home() {
           </Link>
           <Link href="/galeria" className="md:col-span-2 rounded-2xl overflow-hidden relative group h-[250px] md:h-auto">
             <Image
-              src="/patio-3.avif"
+              src="/vista-exterior.avif"
               alt="Área de descanso al aire libre"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
