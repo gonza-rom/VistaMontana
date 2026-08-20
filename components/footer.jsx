@@ -110,12 +110,12 @@ export default function Footer() {
           <p className="text-[13px] text-warm-beige/50 mt-1">
             Desarrollado por{" "}
             <a
-              href="https://gonzalo-romero.netlify.app/"
+              href="https://www.devhub.com.ar/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-earth-gold hover:opacity-80 transition-opacity font-medium"
             >
-              Gonzalo Romero
+              DevHub
             </a>
           </p>
         </div>

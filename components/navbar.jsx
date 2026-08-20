@@ -60,9 +60,10 @@ export default function Navbar() {
         <button
           className="md:hidden text-deep-forest"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Menú"
+          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isOpen}
         >
-          <span className="material-symbols-outlined text-[32px]">
+          <span className="material-symbols-outlined text-[32px]" aria-hidden="true">
             {isOpen ? "close" : "menu"}
           </span>
         </button>

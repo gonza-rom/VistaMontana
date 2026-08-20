@@ -1,8 +1,10 @@
 import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ImageGallery from "@/components/ImageGallery";
+import { SITE_URL } from "@/lib/site";
 
 const AMENITIES_CASA = [
   {
@@ -51,21 +53,20 @@ const AMENITIES_HABITACION = [
   },
 ];
 
-export default async function AlquilerDetalle({ params }) {
-  const { id } = await params;
+const getAlojamiento = cache(async (id) => {
   const db = supabase();
-
-  const { data: alquiler, error } = await db
+  const { data, error } = await db
     .from("alojamientos")
     .select("*")
     .eq("id", id)
     .eq("activo", true)
     .single();
 
-  if (error || !alquiler) {
-    notFound();
-  }
+  if (error || !data) return null;
+  return data;
+});
 
+function getFotos(alquiler) {
   let fotos = [];
   if (alquiler.tipo === "casa") {
     fotos = ["patio-6.avif", "patio-5.webp", "quincho.webp", "habitacion-1.avif", "habitacion-2.avif", "habitacion-3.avif"];
@@ -80,12 +81,91 @@ export default async function AlquilerDetalle({ params }) {
     }
   }
   if (fotos.length === 0) fotos = ["habitacion-1.avif"];
+  return fotos;
+}
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const alquiler = await getAlojamiento(id);
+  if (!alquiler) return { title: "Alojamiento" };
 
   const esCasa = alquiler.tipo === "casa";
+  const description =
+    alquiler.descripcion ||
+    `${esCasa ? "Casa completa" : "Habitación"} en Vista Montaña, Balcozna, Catamarca. Hasta ${alquiler.capacidad} personas.`;
+
+  const image = `/${getFotos(alquiler)[0]}`;
+
+  return {
+    title: alquiler.nombre,
+    description,
+    alternates: { canonical: `/alquileres/${id}` },
+    openGraph: {
+      title: `${alquiler.nombre} | Vista Montaña`,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${alquiler.nombre} | Vista Montaña`,
+      description,
+      images: [image],
+    },
+  };
+}
+
+export default async function AlquilerDetalle({ params }) {
+  const { id } = await params;
+  const alquiler = await getAlojamiento(id);
+
+  if (!alquiler) {
+    notFound();
+  }
+
+  const fotos = getFotos(alquiler);
+  const esCasa = alquiler.tipo === "casa";
   const amenities = esCasa ? AMENITIES_CASA : AMENITIES_HABITACION;
+  const pageUrl = `${SITE_URL}/alquileres/${id}`;
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: alquiler.nombre,
+    description:
+      alquiler.descripcion ||
+      `${esCasa ? "Casa completa" : "Habitación"} en Vista Montaña, Balcozna, Catamarca. Hasta ${alquiler.capacidad} personas.`,
+    image: `${SITE_URL}/${fotos[0]}`,
+    url: pageUrl,
+    offers: {
+      "@type": "Offer",
+      url: pageUrl,
+      priceCurrency: "ARS",
+      price: alquiler.precio_por_noche,
+      availability: "https://schema.org/InStock",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Alojamientos", item: `${SITE_URL}/alquileres` },
+      { "@type": "ListItem", position: 3, name: alquiler.nombre, item: pageUrl },
+    ],
+  };
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Hero */}
       <section className="relative min-h-[60vh] md:min-h-[80vh] w-full -mt-20 flex items-end overflow-hidden pb-16 md:pb-24 pt-32">
         <Image

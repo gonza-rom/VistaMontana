@@ -49,15 +49,15 @@ export default async function Home() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-deep-forest/45 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-deep-forest/50 mix-blend-multiply" />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 text-center flex flex-col items-center pt-20">
-          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6 tracking-tight">
+          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6 tracking-tight drop-shadow-md">
             VISTA MONTAÑA
           </h1>
-          <p className="font-display text-[24px] leading-[32px] text-warm-beige mb-4 max-w-2xl">
+          <p className="font-display text-[24px] leading-[32px] text-warm-beige mb-4 max-w-2xl drop-shadow-md">
             Tu refugio en las sierras de Catamarca
           </p>
-          <p className="text-[18px] leading-[32px] text-pure-white/90 mb-10 max-w-3xl">
+          <p className="text-[18px] leading-[32px] text-pure-white/90 mb-10 max-w-3xl drop-shadow-md">
             Descansá, desconectá y disfrutá de Balcozna rodeado de naturaleza.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -74,7 +74,7 @@ export default async function Home() {
               Consultar disponibilidad
             </a>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-pure-white/80 text-[14px] tracking-wide">
+          <div className="flex flex-wrap justify-center gap-6 text-pure-white/80 text-[14px] tracking-wide drop-shadow-sm">
             <span className="flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">location_on</span> Balcozna
             </span>

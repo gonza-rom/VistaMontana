@@ -4,6 +4,7 @@ import Footer from "@/components/footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,14 +21,19 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: "Vista Montaña - Hospedaje en Balcozna",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Vista Montaña - Hospedaje en Balcozna",
+    template: "%s | Vista Montaña",
+  },
   description: "Alojamientos y turismo en Balcozna, Catamarca. Tu refugio en las sierras con vistas increíbles.",
   keywords: "hospedaje, balcozna, catamarca, alojamiento, turismo, sierras, el saltón, montaña",
   authors: [{ name: "Vista Montaña" }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Vista Montaña - Hospedaje en Balcozna",
     description: "Tu refugio en las sierras de Catamarca. Alojamiento cómodo cerca de El Saltón.",
-    url: "https://tu-dominio.com",
+    url: SITE_URL,
     siteName: "Vista Montaña",
     images: [
       {
@@ -57,6 +63,31 @@ export const metadata = {
   },
 };
 
+const LODGING_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Vista Montaña",
+  image: `${SITE_URL}/vista-exterior.avif`,
+  url: SITE_URL,
+  telephone: "+5493834946767",
+  email: "hospedajevistamontana@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Balcozna",
+    addressRegion: "Catamarca",
+    addressCountry: "AR",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: -27.864023893909792,
+    longitude: -65.72607652939269,
+  },
+  sameAs: [
+    "https://www.facebook.com/profile.php?id=61556534558118",
+    "https://www.instagram.com/vistamontanahospedaje/",
+  ],
+};
+
 export default function RootLayout({ children }) {
   const GTM_ID = 'GTM-NRXTQFF3';
   const GA_MEASUREMENT_ID = 'G-SJD2YZVVEG';
@@ -73,6 +104,12 @@ export default function RootLayout({ children }) {
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        />
+
+        {/* Datos estructurados para Google (LodgingBusiness) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LODGING_SCHEMA) }}
         />
 
         {/* 

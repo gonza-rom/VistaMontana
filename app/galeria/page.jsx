@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 
 export default function Galeria() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("todas");
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedImage]);
 
   const imagenes = {
     habitaciones: [
@@ -87,12 +96,12 @@ export default function Galeria() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-deep-forest/40" />
+        <div className="absolute inset-0 bg-deep-forest/50" />
         <div className="relative z-10 text-center px-6 md:px-10">
-          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6">
+          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6 drop-shadow-md">
             Galería de Experiencias
           </h1>
-          <p className="text-[18px] leading-[32px] text-warm-beige max-w-2xl mx-auto">
+          <p className="text-[18px] leading-[32px] text-warm-beige max-w-2xl mx-auto drop-shadow-sm">
             Descubrí la belleza de nuestro hospedaje y los lugares increíbles que podés visitar.
           </p>
         </div>
@@ -106,6 +115,7 @@ export default function Galeria() {
             <button
               key={categoria.id}
               onClick={() => setSelectedCategory(categoria.id)}
+              aria-pressed={selectedCategory === categoria.id}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors border ${
                 selectedCategory === categoria.id
                   ? "bg-surface-container-high border-earth-gold text-deep-forest"
@@ -122,10 +132,12 @@ export default function Galeria() {
         {/* Masonry */}
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
           {imagenesActuales.map((imagen, index) => (
-            <div
+            <button
               key={index}
-              className="relative group overflow-hidden rounded-2xl break-inside-avoid cursor-pointer ambient-shadow bg-pure-white"
+              type="button"
               onClick={() => setSelectedImage(imagen)}
+              aria-label={`Ver foto ampliada: ${imagen.title}`}
+              className="relative group overflow-hidden rounded-2xl break-inside-avoid ambient-shadow bg-pure-white block w-full text-left appearance-none border-0 p-0"
             >
               <Image
                 src={imagen.src}
@@ -138,7 +150,7 @@ export default function Galeria() {
               <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <h3 className="font-display text-[20px] text-pure-white">{imagen.title}</h3>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -155,6 +167,9 @@ export default function Galeria() {
         <div
           className="fixed inset-0 bg-deep-forest/95 z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.title}
         >
           <button
             onClick={() => setSelectedImage(null)}

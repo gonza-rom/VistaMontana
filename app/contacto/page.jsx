@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { gtmEvent } from "@/lib/gtm";
+
+const WHATSAPP_NUMBER = "5493834946767";
 
 export default function Contacto() {
   const [formData, setFormData] = useState({
@@ -9,9 +12,7 @@ export default function Contacto() {
     telefono: "",
     mensaje: "",
   });
-  const [enviando, setEnviando] = useState(false);
   const [exito, setExito] = useState(false);
-  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -20,18 +21,26 @@ export default function Contacto() {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setEnviando(true);
-    setError("");
 
-    // Simulación - aquí irías a tu API
-    setTimeout(() => {
-      setExito(true);
-      setFormData({ nombre: "", email: "", telefono: "", mensaje: "" });
-      setEnviando(false);
-      setTimeout(() => setExito(false), 5000);
-    }, 1000);
+    const partes = [
+      "¡Hola! Te escribo desde el formulario de contacto de Vista Montaña.",
+      `Nombre: ${formData.nombre}`,
+      `Email: ${formData.email}`,
+    ];
+    if (formData.telefono) partes.push(`Teléfono: ${formData.telefono}`);
+    partes.push(`Mensaje: ${formData.mensaje}`);
+
+    const mensaje = encodeURIComponent(partes.join("\n"));
+
+    gtmEvent("click_whatsapp", { origen: "formulario_contacto" });
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, "_blank", "noopener,noreferrer");
+
+    setExito(true);
+    setFormData({ nombre: "", email: "", telefono: "", mensaje: "" });
+    setTimeout(() => setExito(false), 5000);
   };
 
   return (
@@ -177,12 +186,8 @@ export default function Contacto() {
               {exito && (
                 <div className="p-4 rounded-lg mb-6 bg-warm-beige border border-earth-gold/30 text-deep-forest text-[14px] flex items-center gap-2">
                   <span className="material-symbols-outlined text-earth-gold text-[20px]">check_circle</span>
-                  Mensaje enviado exitosamente. ¡Te responderemos pronto!
+                  Te abrimos WhatsApp con tu mensaje. ¡Ya casi hablamos!
                 </div>
-              )}
-
-              {error && (
-                <div className="p-4 rounded-lg mb-6 bg-error-container text-error text-[14px]">{error}</div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -247,10 +252,10 @@ export default function Contacto() {
 
                 <button
                   type="submit"
-                  disabled={enviando}
-                  className="w-full bg-deep-forest text-pure-white rounded-lg py-4 text-[14px] font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity disabled:opacity-50 mt-4"
+                  className="w-full flex items-center justify-center gap-2 bg-deep-forest text-pure-white rounded-lg py-4 text-[14px] font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity mt-4"
                 >
-                  {enviando ? "Enviando..." : "Enviar Mensaje"}
+                  <span className="material-symbols-outlined text-[20px]">chat</span>
+                  Enviar por WhatsApp
                 </button>
               </form>
             </div>

@@ -4,6 +4,24 @@ import Link from "next/link";
 
 const HABITACION_FALLBACKS = ["/habitacion-1.avif", "/habitacion-2.avif", "/habitacion-3.avif"];
 
+export const metadata = {
+  title: "Alojamientos",
+  description:
+    "Elegí entre habitaciones individuales o la casa completa en Vista Montaña, Balcozna, Catamarca. WiFi Starlink, quincho y áreas comunes incluidas.",
+  alternates: { canonical: "/alquileres" },
+  openGraph: {
+    title: "Alojamientos | Vista Montaña",
+    description: "Habitaciones individuales o casa completa en Balcozna, Catamarca.",
+    images: ["/casa-completa.avif"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alojamientos | Vista Montaña",
+    description: "Habitaciones individuales o casa completa en Balcozna, Catamarca.",
+    images: ["/casa-completa.avif"],
+  },
+};
+
 export default async function Alquileres() {
   const db = supabase();
 
@@ -55,10 +73,10 @@ export default async function Alquileres() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-deep-forest/40 to-deep-forest/80" />
         <div className="relative z-10 text-center px-6 md:px-10 max-w-[1200px] mx-auto">
-          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6">
+          <h1 className="font-display text-[36px] leading-[44px] md:text-[56px] md:leading-[64px] font-bold text-pure-white mb-6 drop-shadow-md">
             Nuestros Alojamientos
           </h1>
-          <p className="text-[18px] leading-[32px] text-pure-white/90 max-w-2xl mx-auto">
+          <p className="text-[18px] leading-[32px] text-pure-white/90 max-w-2xl mx-auto drop-shadow-sm">
             Elegí entre nuestras habitaciones individuales o alquilá la casa completa para tu grupo. Todas las
             opciones incluyen acceso a las áreas comunes y vistas espectaculares.
           </p>

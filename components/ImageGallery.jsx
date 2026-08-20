@@ -30,7 +30,10 @@ export default function ImageGallery({ fotos, nombre }) {
           {fotos.map((foto, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => setImagenSeleccionada(index)}
+              aria-label={`Ver foto ${index + 1} de ${nombre}`}
+              aria-pressed={imagenSeleccionada === index}
               className={`relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 ${
                 imagenSeleccionada === index
                   ? 'ring-2 ring-earth-gold'
