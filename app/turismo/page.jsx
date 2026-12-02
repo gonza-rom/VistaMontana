@@ -22,13 +22,13 @@ export const metadata = {
   openGraph: {
     title: "Turismo en Balcozna | Vista Montaña",
     description: "El Saltón, miradores y senderos cerca de Vista Montaña en Balcozna, Catamarca.",
-    images: ["/salton-1.avif"],
+    images: ["/og/salton-1.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Turismo en Balcozna | Vista Montaña",
     description: "El Saltón, miradores y senderos cerca de Vista Montaña en Balcozna, Catamarca.",
-    images: ["/salton-1.avif"],
+    images: ["/og/salton-1.jpg"],
   },
 };
 

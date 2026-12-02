@@ -66,6 +66,8 @@ const getAlojamiento = cache(async (id) => {
   return data;
 });
 
+const OG_IMAGES = new Set(["patio-6", "habitacion-1", "habitacion-2", "habitacion-3"]);
+
 function getFotos(alquiler) {
   let fotos = [];
   if (alquiler.tipo === "casa") {
@@ -94,7 +96,9 @@ export async function generateMetadata({ params }) {
     alquiler.descripcion ||
     `${esCasa ? "Casa completa" : "Habitación"} en Vista Montaña, Balcozna, Catamarca. Hasta ${alquiler.capacidad} personas.`;
 
-  const image = `/${getFotos(alquiler)[0]}`;
+  // WhatsApp/Facebook no muestran AVIF: usamos las versiones JPG de public/og/
+  const base = getFotos(alquiler)[0].replace(/\.\w+$/, "");
+  const image = OG_IMAGES.has(base) ? `/og/${base}.jpg` : "/og/habitacion-1.jpg";
 
   return {
     title: alquiler.nombre,

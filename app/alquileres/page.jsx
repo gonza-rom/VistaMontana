@@ -12,13 +12,13 @@ export const metadata = {
   openGraph: {
     title: "Alojamientos | Vista Montaña",
     description: "Habitaciones individuales o casa completa en Balcozna, Catamarca.",
-    images: ["/casa-completa.avif"],
+    images: ["/og/casa-completa.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alojamientos | Vista Montaña",
     description: "Habitaciones individuales o casa completa en Balcozna, Catamarca.",
-    images: ["/casa-completa.avif"],
+    images: ["/og/casa-completa.jpg"],
   },
 };
 

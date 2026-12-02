@@ -6,13 +6,13 @@ export const metadata = {
   openGraph: {
     title: "Contacto | Vista Montaña",
     description: "Consultá disponibilidad en Vista Montaña, Balcozna, Catamarca.",
-    images: ["/vista-exterior.avif"],
+    images: ["/og/vista-exterior.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contacto | Vista Montaña",
     description: "Consultá disponibilidad en Vista Montaña, Balcozna, Catamarca.",
-    images: ["/vista-exterior.avif"],
+    images: ["/og/vista-exterior.jpg"],
   },
 };
 

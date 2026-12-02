@@ -37,9 +37,9 @@ export const metadata = {
     siteName: "Vista Montaña",
     images: [
       {
-        url: "/logo-montana.png",
-        width: 800,
-        height: 800,
+        url: "/logo-vistamontana.png",
+        width: 500,
+        height: 500,
         alt: "Hospedaje Vista Montaña",
       },
     ],
@@ -47,10 +47,10 @@ export const metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Vista Montaña - Hospedaje en Balcozna",
     description: "Tu refugio en las sierras de Catamarca",
-    images: ["/logo-montana.png"],
+    images: ["/logo-vistamontana.png"],
   },
   icons: {
     icon: [

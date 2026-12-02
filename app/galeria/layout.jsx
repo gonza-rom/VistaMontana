@@ -5,13 +5,13 @@ export const metadata = {
   openGraph: {
     title: "Galería | Vista Montaña",
     description: "Fotos del hospedaje Vista Montaña y los alrededores de Balcozna, Catamarca.",
-    images: ["/patio-1.avif"],
+    images: ["/og/patio-1.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Galería | Vista Montaña",
     description: "Fotos del hospedaje Vista Montaña y los alrededores de Balcozna, Catamarca.",
-    images: ["/patio-1.avif"],
+    images: ["/og/patio-1.jpg"],
   },
 };
 
