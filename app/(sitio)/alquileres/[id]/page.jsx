@@ -5,7 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import ImageGallery from "@/components/ImageGallery";
 import { SITE_URL } from "@/lib/site";
-import { cargarTemporadas, precioDeNoche, hoyArgentina } from "@/lib/precios";
+import { cargarTemporadas, precioDeNoche, temporadaDeNoche, hoyArgentina } from "@/lib/precios";
+
+// Los datos de Supabase quedan en caché: se renuevan cada hora (y al guardar desde el panel)
+export const revalidate = 3600;
 
 const AMENITIES_CASA = [
   {
@@ -135,6 +138,7 @@ export default async function AlquilerDetalle({ params }) {
   const hoy = hoyArgentina();
   const temporadas = (await cargarTemporadas(supabase(), { desde: hoy })).filter((t) => t.precios[alquiler.id] != null);
   const precioHoy = precioDeNoche(alquiler, hoy, temporadas);
+  const temporadaHoy = temporadaDeNoche(alquiler.id, hoy, temporadas);
   const fechaCorta = (iso) => iso.split("-").reverse().slice(0, 2).join("/");
 
   const productSchema = {
@@ -212,7 +216,7 @@ export default async function AlquilerDetalle({ params }) {
             </div>
             <div className="md:col-span-4 flex flex-col items-start md:items-end mt-4 md:mt-0">
               <div className="bg-pure-white/10 backdrop-blur-md border border-pure-white/20 rounded-xl p-6 w-full md:w-auto text-left md:text-right">
-                <div className="text-[12px] font-semibold tracking-[0.1em] uppercase text-earth-gold mb-1">Precio</div>
+                <div className="text-[12px] font-semibold tracking-[0.1em] uppercase text-earth-gold mb-1">{temporadaHoy ? `Precio ${temporadaHoy.nombre}` : "Precio actual"}</div>
                 <div className="font-display text-[32px] leading-[40px] text-pure-white mb-1">
                   ${precioHoy.toLocaleString("es-AR")}
                 </div>
