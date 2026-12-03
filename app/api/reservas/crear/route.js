@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase-server";
+import { cargarTemporadas, calcularEstadia } from "@/lib/precios";
 
 export async function POST(req) {
   const body = await req.json();
@@ -60,11 +61,9 @@ export async function POST(req) {
     }
 
   // 4️⃣ Calcular total
-  const noches =
-    (new Date(fecha_salida) - new Date(fecha_entrada)) /
-    (1000 * 60 * 60 * 24);
-
-  const total = noches * alojamiento.precio_por_noche;
+  // Usa los precios de temporada; las habitaciones se cobran por persona
+  const temporadas = await cargarTemporadas(supabase, { desde: fecha_entrada });
+  const { total } = calcularEstadia(alojamiento, fecha_entrada, fecha_salida, cantidad_personas, temporadas);
 
   // 5️⃣ Crear reserva
   const { data: reserva, error } = await supabase

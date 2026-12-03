@@ -1,7 +1,4 @@
 import "./globals.css";
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
@@ -162,12 +159,7 @@ export default function RootLayout({ children }) {
           />
         </noscript>
 
-        <Navbar />
-        <main className="flex-1 pt-20">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppButton />
+        {children}
       </body>
     </html>
   );

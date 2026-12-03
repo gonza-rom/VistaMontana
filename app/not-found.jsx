@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import SitioLayout from "./(sitio)/layout";
 
 export const metadata = {
   title: "Página no encontrada",
@@ -8,6 +9,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
+    <SitioLayout>
     <section className="relative min-h-[75vh] w-full -mt-20 pt-20 flex items-center justify-center overflow-hidden">
       <Image
         src="/cumbre-balcosna.avif"
@@ -42,5 +44,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SitioLayout>
   );
 }

@@ -2,21 +2,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BookingBar from "@/components/BookingBar";
+import { cargarTemporadas, precioDeNoche, hoyArgentina } from "@/lib/precios";
+
+// Los precios cambian con las temporadas: se regenera cada hora
+export const revalidate = 3600;
 
 async function getPreciosDesde() {
   try {
     const db = supabase();
     const { data, error } = await db
       .from("alojamientos")
-      .select("tipo, capacidad, precio_por_noche")
+      .select("id, tipo, capacidad, precio_por_noche")
       .eq("activo", true);
 
     if (error || !data) return { habitacion: null, casa: null };
+    const temporadas = await cargarTemporadas(db, { desde: hoyArgentina() });
+    const precioHoy = (a) => precioDeNoche(a, hoyArgentina(), temporadas);
 
     const precios = (tipo) =>
       data
         .filter((a) => a.tipo === tipo && a.precio_por_noche)
-        .map((a) => parseFloat(a.precio_por_noche));
+        .map(precioHoy);
 
     const habitacionPrecios = precios("habitacion");
     const casa = data.find((a) => a.tipo === "casa");
@@ -24,7 +30,7 @@ async function getPreciosDesde() {
     return {
       habitacion: habitacionPrecios.length ? Math.min(...habitacionPrecios) : null,
       casa: casa
-        ? { precio: casa.precio_por_noche ? parseFloat(casa.precio_por_noche) : null, capacidad: casa.capacidad }
+        ? { precio: casa.precio_por_noche ? precioHoy(casa) : null, capacidad: casa.capacidad }
         : null,
     };
   } catch {

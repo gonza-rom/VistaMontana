@@ -1,4 +1,8 @@
 import { supabase } from "@/lib/supabase";
+import { cargarTemporadas, precioDeNoche, hoyArgentina } from "@/lib/precios";
+
+// Los precios cambian con las temporadas: se regenera cada hora
+export const revalidate = 3600;
 import Image from "next/image";
 import Link from "next/link";
 
@@ -41,6 +45,9 @@ export default async function Alquileres() {
       </div>
     );
   }
+
+  const temporadas = await cargarTemporadas(db, { desde: hoyArgentina() });
+  const precioHoy = (a) => precioDeNoche(a, hoyArgentina(), temporadas).toLocaleString("es-AR");
 
   const casaCompleta = alquileres?.find((a) => a.tipo === "casa");
   const habitaciones = alquileres?.filter((a) => a.tipo === "habitacion") || [];
@@ -129,7 +136,7 @@ export default async function Alquileres() {
                     Precio por noche
                   </span>
                   <span className="font-display text-[32px] leading-[40px] text-deep-forest">
-                    ${parseFloat(casaCompleta.precio_por_noche).toLocaleString("es-AR")}
+                    ${precioHoy(casaCompleta)}
                   </span>
                 </div>
                 <Link
@@ -179,7 +186,7 @@ export default async function Alquileres() {
                     <div className="mt-auto pt-6 border-t border-surface-variant flex items-center justify-between">
                       <div>
                         <span className="block font-display text-[24px] leading-[32px] text-deep-forest">
-                          ${parseFloat(habitacion.precio_por_noche).toLocaleString("es-AR")}
+                          ${precioHoy(habitacion)}
                         </span>
                         <span className="text-[12px] text-on-surface-variant">por persona / noche</span>
                       </div>

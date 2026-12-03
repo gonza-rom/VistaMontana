@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ImageGallery from "@/components/ImageGallery";
 import { SITE_URL } from "@/lib/site";
+import { cargarTemporadas, precioDeNoche, hoyArgentina } from "@/lib/precios";
 
 const AMENITIES_CASA = [
   {
@@ -131,6 +132,11 @@ export default async function AlquilerDetalle({ params }) {
   const amenities = esCasa ? AMENITIES_CASA : AMENITIES_HABITACION;
   const pageUrl = `${SITE_URL}/alquileres/${id}`;
 
+  const hoy = hoyArgentina();
+  const temporadas = (await cargarTemporadas(supabase(), { desde: hoy })).filter((t) => t.precios[alquiler.id] != null);
+  const precioHoy = precioDeNoche(alquiler, hoy, temporadas);
+  const fechaCorta = (iso) => iso.split("-").reverse().slice(0, 2).join("/");
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -144,7 +150,7 @@ export default async function AlquilerDetalle({ params }) {
       "@type": "Offer",
       url: pageUrl,
       priceCurrency: "ARS",
-      price: alquiler.precio_por_noche,
+      price: precioHoy,
       availability: "https://schema.org/InStock",
     },
   };
@@ -208,7 +214,7 @@ export default async function AlquilerDetalle({ params }) {
               <div className="bg-pure-white/10 backdrop-blur-md border border-pure-white/20 rounded-xl p-6 w-full md:w-auto text-left md:text-right">
                 <div className="text-[12px] font-semibold tracking-[0.1em] uppercase text-earth-gold mb-1">Precio</div>
                 <div className="font-display text-[32px] leading-[40px] text-pure-white mb-1">
-                  ${parseFloat(alquiler.precio_por_noche).toLocaleString("es-AR")}
+                  ${precioHoy.toLocaleString("es-AR")}
                 </div>
                 <div className="text-[13px] text-warm-beige/70">{esCasa ? "por noche" : "por persona / noche"}</div>
               </div>
@@ -227,6 +233,26 @@ export default async function AlquilerDetalle({ params }) {
               <p className="text-[16px] leading-[28px] text-on-surface-variant mb-8">
                 {alquiler.descripcion || "Alojamiento cómodo con todas las comodidades necesarias para una estadía placentera."}
               </p>
+
+              {temporadas.length > 0 && (
+                <div className="bg-pure-white rounded-2xl p-8 ambient-shadow border border-surface-variant mb-8">
+                  <h3 className="font-display text-[20px] leading-[28px] text-deep-forest mb-4">Precios por temporada</h3>
+                  <ul className="flex flex-col divide-y divide-surface-variant">
+                    {temporadas.map((t) => (
+                      <li key={t.id} className="flex items-center justify-between gap-4 py-3">
+                        <div>
+                          <p className="text-[15px] font-semibold text-deep-forest">{t.nombre}</p>
+                          <p className="text-[13px] text-on-surface-variant">
+                            {t.fecha_desde === t.fecha_hasta ? `Noche del ${fechaCorta(t.fecha_desde)}` : `Noches del ${fechaCorta(t.fecha_desde)} al ${fechaCorta(t.fecha_hasta)}`}
+                          </p>
+                        </div>
+                        <p className="font-display text-[18px] text-deep-forest whitespace-nowrap">${t.precios[alquiler.id].toLocaleString("es-AR")}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-[12px] text-on-surface-variant mt-3">{esCasa ? "Por noche." : "Por persona / noche."} Fuera de estas fechas: ${Number(alquiler.precio_por_noche).toLocaleString("es-AR")}.</p>
+                </div>
+              )}
 
               <div className="bg-pure-white rounded-2xl p-8 ambient-shadow border border-surface-variant">
                 <h3 className="font-display text-[20px] leading-[28px] text-deep-forest mb-4">Contacto y Reservas</h3>
